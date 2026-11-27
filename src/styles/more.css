@@ -1,0 +1,79 @@
+.profile {
+  display:flex;
+  align-items:center;
+  gap:14px;
+  padding:16px
+}
+
+.profile div {
+  display:flex;
+  flex-direction:column;
+  min-width:0
+}
+
+.profile strong {
+  font:700 19px var(--font-display)
+}
+
+.profile small {
+  color:var(--ink-2);
+  font-size:13px
+}
+
+.seg {
+  display:flex;
+  background:var(--surface-2);
+  border-radius:18px;
+  padding:3px
+}
+
+.seg button {
+  flex:1;
+  height:32px;
+  border-radius:15px;
+  font-size:13.5px;
+  font-weight:650;
+  text-align:center;
+  color:var(--ink-2)
+}
+
+.seg button.on {
+  background:var(--surface);
+  color:var(--ink);
+  box-shadow:0 1px 3px #0000002e
+}
+
+.row.stackrow {
+  flex-wrap:wrap
+}
+
+.stackrow .seg {
+  width:100%
+}
+
+.about {
+  padding:16px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  font-size:13.5px;
+  color:var(--ink-2);
+  align-items:flex-start
+}
+
+.inline-confirm {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  width:100%
+}
+
+.inline-confirm span {
+  flex:1;
+  color:var(--ink);
+  font-weight:650
+}
+
+.active-tag.static {
+  position:static
+}

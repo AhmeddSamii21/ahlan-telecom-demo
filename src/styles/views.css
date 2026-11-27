@@ -1,0 +1,12 @@
+.view-host {
+  position:absolute;
+  inset:0;
+  z-index:10;
+  background:var(--bg)
+}
+
+@media(min-width:900px) {
+  .view-host {
+    left:240px
+  }
+}

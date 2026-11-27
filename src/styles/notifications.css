@@ -1,0 +1,19 @@
+.notif.unread {
+  background:var(--unread-bg)
+}
+
+.notif .when {
+  font-size:11.5px
+}
+
+.udot {
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  background:var(--brand);
+  flex:none
+}
+
+.self {
+  align-self:flex-start
+}

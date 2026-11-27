@@ -1,0 +1,12 @@
+.sub-card {
+  position:relative;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:14px
+}
+
+.sub-card .price {
+  color:var(--ink);
+  font-weight:700
+}

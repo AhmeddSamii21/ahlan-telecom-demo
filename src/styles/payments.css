@@ -1,0 +1,43 @@
+.wallet {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:16px 18px
+}
+
+.wallet>div {
+  display:flex;
+  flex-direction:column;
+  min-width:0
+}
+
+.wallet small {
+  color:var(--ink-2);
+  font-size:12.5px
+}
+
+.wallet b {
+  font:700 28px/1.2 var(--font-display);
+  font-variant-numeric:tabular-nums
+}
+
+.quick4 {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:8px
+}
+
+.quick4 button {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:6px;
+  padding:12px 2px;
+  border-radius:22px;
+  background:var(--surface);
+  box-shadow:var(--shadow-1);
+  font-size:12.5px;
+  font-weight:650;
+  text-align:center
+}

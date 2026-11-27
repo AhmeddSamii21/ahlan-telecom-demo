@@ -1,0 +1,140 @@
+.summary {
+  display:flex;
+  flex-direction:column;
+  border-radius:20px;
+  background:var(--surface-2);
+  padding:4px 16px
+}
+
+.summary>div {
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  padding:12px 0
+}
+
+.summary>div+div {
+  border-top:1px solid var(--line)
+}
+
+.summary dt {
+  color:var(--ink-2)
+}
+
+.summary dd {
+  font-weight:700;
+  text-align:right;
+  font-variant-numeric:tabular-nums
+}
+
+.warn-note {
+  display:flex;
+  gap:8px;
+  align-items:flex-start;
+  padding:12px 14px;
+  border-radius:16px;
+  background:var(--t4-bg);
+  color:var(--t4-fg);
+  font-weight:600;
+  font-size:14px
+}
+
+.amounts {
+  display:grid;
+  grid-template-columns:repeat(6,1fr);
+  gap:10px
+}
+
+.amt-chip {
+  grid-column:span 2;
+  height:70px;
+  border-radius:22px;
+  background:var(--surface-2);
+  border:2px solid transparent;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  transition:transform .12s,border-color .15s,background .15s
+}
+
+.amt-chip.wide {
+  grid-column:span 3
+}
+
+.amt-chip small {
+  font-size:11px;
+  font-weight:700;
+  color:var(--ink-2);
+  letter-spacing:.06em
+}
+
+.amt-chip b {
+  font:700 26px/1.1 var(--font-display)
+}
+
+.amt-chip:active {
+  transform:scale(.96)
+}
+
+.amt-chip.on {
+  border-color:var(--brand);
+  background:var(--t1-bg);
+  color:var(--t1-fg)
+}
+
+.amt-chip.on small {
+  color:inherit
+}
+
+.preview {
+  text-align:center;
+  color:var(--ink-2)
+}
+
+.preview b {
+  color:var(--ink);
+  font-variant-numeric:tabular-nums
+}
+
+.done {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:8px;
+  text-align:center;
+  padding-top:6px
+}
+
+.done-ic {
+  width:76px;
+  height:76px;
+  border-radius:50%;
+  background:var(--t6-bg);
+  color:var(--t6-fg);
+  display:grid;
+  place-items:center;
+  animation:pop .5s cubic-bezier(.2,1.4,.3,1)
+}
+
+.done h3 {
+  font:700 26px var(--font-display)
+}
+
+.done p {
+  color:var(--ink-2)
+}
+
+.done p b {
+  color:var(--ink);
+  font-variant-numeric:tabular-nums
+}
+
+.done small {
+  color:var(--pts);
+  font-weight:650
+}
+
+.done .btn {
+  margin-top:12px
+}

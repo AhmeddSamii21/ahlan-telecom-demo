@@ -1,0 +1,74 @@
+.ibtn.ghost {
+  background:#fff3;
+  box-shadow:none;
+  color:#fff
+}
+
+.btn {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  height:50px;
+  padding:0 22px;
+  border-radius:25px;
+  font-weight:700;
+  font-size:15.5px;
+  white-space:nowrap;
+  transition:transform .12s,background .2s,opacity .2s
+}
+
+.btn:active:not(:disabled) {
+  transform:scale(.97)
+}
+
+.btn:disabled {
+  opacity:.5
+}
+
+.btn-primary {
+  background:var(--brand);
+  color:#fff;
+  box-shadow:0 10px 20px -10px var(--brand)
+}
+
+.btn-soft {
+  background:var(--surface-2);
+  color:var(--ink)
+}
+
+.btn-white {
+  background:#fff;
+  color:#b81810
+}
+
+.btn-glass {
+  background:#fff3;
+  color:#fff;
+  height:46px;
+  border-radius:23px;
+  font-size:14.5px;
+  padding:0 12px
+}
+
+.btn-lg {
+  height:56px;
+  border-radius:28px;
+  font-size:17px;
+  width:100%
+}
+
+.btn-sm {
+  height:38px;
+  padding:0 14px;
+  border-radius:19px;
+  font-size:14px
+}
+
+.btn-xs {
+  height:32px;
+  padding:0 12px;
+  border-radius:16px;
+  font-size:13px;
+  gap:4px
+}

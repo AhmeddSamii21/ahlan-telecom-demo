@@ -1,0 +1,64 @@
+.page {
+  max-width:1100px;
+  margin:0 auto;
+  padding-left:var(--gl);
+  padding-right:var(--gr)
+}
+
+.grid {
+  display:grid;
+  grid-template-columns:1fr;
+  gap:16px
+}
+
+@media(min-width:640px) {
+  .grid {
+    grid-template-columns:repeat(2,1fr)
+  }
+}
+
+@media(min-width:1100px) {
+  .grid {
+    grid-template-columns:repeat(3,1fr)
+  }
+}
+
+/* Desktop column wrappers. On mobile they add no boxes at all. */
+.desk-cols,.col,.sub-list,.plan-intro,.plan-switch,.plan-addons,.reward-intro,.reward-details {
+  display:contents
+}
+
+.col>* {
+  flex-shrink:0
+}
+
+@media(min-width:900px) {
+  .desk-cols {
+    display:grid;
+    gap:20px;
+    align-items:start;
+    min-width:0
+  }
+  .col {
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+    min-width:0
+  }
+  .cols-380 {
+    grid-template-columns:380px minmax(0,1fr)
+  }
+  .cols-side {
+    grid-template-columns:minmax(0,1fr) minmax(0,300px)
+  }
+  .cols-half {
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr)
+  }
+  .sub-list {
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:12px;
+    align-items:start
+  }
+}
+

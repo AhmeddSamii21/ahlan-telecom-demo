@@ -1,0 +1,29 @@
+.toggle {
+  width:50px;
+  height:30px;
+  border-radius:15px;
+  background:var(--toggle-off);
+  position:relative;
+  flex:none;
+  transition:background .2s
+}
+
+.toggle span {
+  position:absolute;
+  top:3px;
+  left:3px;
+  width:24px;
+  height:24px;
+  border-radius:50%;
+  background:#fff;
+  transition:transform .2s;
+  box-shadow:0 1px 3px #0000004d
+}
+
+.toggle.on {
+  background:var(--brand)
+}
+
+.toggle.on span {
+  transform:translate(20px)
+}

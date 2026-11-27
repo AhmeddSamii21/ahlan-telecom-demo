@@ -1,0 +1,186 @@
+.center {
+  text-align:center
+}
+
+.fine {
+  font-size:12.5px;
+  color:var(--ink-2)
+}
+
+.ic {
+  width:40px;
+  height:40px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  flex:none;
+  background:var(--tb);
+  color:var(--tf);
+  font-style:normal
+}
+
+.ic.lg {
+  width:48px;
+  height:48px
+}
+
+.card {
+  background:var(--surface);
+  border-radius:26px;
+  box-shadow:var(--shadow-1)
+}
+
+.card.list {
+  overflow:hidden
+}
+
+.list>*+* {
+  border-top:1px solid var(--line)
+}
+
+.row {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:12px 14px;
+  width:100%;
+  min-width:0;
+  min-height:60px
+}
+
+button.row:active {
+  background:var(--surface-2)
+}
+
+.row-main {
+  flex:1;
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  gap:2px
+}
+
+.row-main strong {
+  font-size:15px;
+  font-weight:650
+}
+
+.row-main small,.usage-sub {
+  font-size:12.5px;
+  color:var(--ink-2)
+}
+
+.row-right {
+  display:flex;
+  align-items:center;
+  color:var(--ink-2);
+  flex:none
+}
+
+.amt {
+  flex-direction:column;
+  align-items:flex-end;
+  gap:1px;
+  text-align:right
+}
+
+.amt b {
+  font-size:14.5px;
+  font-variant-numeric:tabular-nums
+}
+
+.amt .pos {
+  color:var(--good)
+}
+
+.pts {
+  color:var(--pts);
+  font-size:12px;
+  font-weight:650;
+  font-variant-numeric:tabular-nums
+}
+
+.sub-h {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin:14px 0 8px
+}
+
+.sub-h h3 {
+  font-size:15px;
+  font-weight:700
+}
+
+.sub-h.tight {
+  margin:0;
+  padding:0 16px 4px
+}
+
+.empty {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  gap:8px;
+  padding:28px 20px;
+  background:var(--surface);
+  border-radius:26px;
+  box-shadow:var(--shadow-1)
+}
+
+.empty-ic {
+  width:56px;
+  height:56px;
+  border-radius:50%;
+  background:var(--t2-bg);
+  color:var(--t2-fg);
+  display:grid;
+  place-items:center
+}
+
+.empty p {
+  color:var(--ink-2);
+  font-size:14px;
+  max-width:32ch
+}
+
+.empty .btn {
+  margin-top:6px
+}
+
+.usage-card {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:6px;
+  padding:16px 8px;
+  width:100%;
+  text-align:center
+}
+
+.ring-item {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:2px;
+  min-width:0
+}
+
+.ring-item b {
+  font-size:13.5px;
+  margin-top:6px
+}
+
+.ring-item small {
+  font-size:12px;
+  color:var(--ink-2)
+}
+
+.ring-pct {
+  font:700 13px var(--font-body);
+  fill:var(--ink)
+}
+
+.usage-card+.sub-h {
+  margin-top:18px
+}

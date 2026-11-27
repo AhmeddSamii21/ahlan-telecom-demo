@@ -1,0 +1,89 @@
+.chat {
+  padding:14px;
+  display:flex;
+  flex-direction:column;
+  gap:12px
+}
+
+.chat-log {
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  max-height:230px;
+  overflow-y:auto
+}
+
+.msg {
+  max-width:86%;
+  padding:10px 14px;
+  border-radius:20px;
+  font-size:14px
+}
+
+.msg.bot {
+  background:var(--surface-2);
+  border-bottom-left-radius:6px;
+  align-self:flex-start
+}
+
+.msg.me {
+  background:var(--brand);
+  color:#fff;
+  border-bottom-right-radius:6px;
+  align-self:flex-end
+}
+
+.chat-form {
+  display:flex;
+  gap:8px
+}
+
+.chat-form input {
+  flex:1;
+  min-width:0;
+  height:44px;
+  border-radius:22px;
+  background:var(--surface-2);
+  border:0;
+  padding:0 16px;
+  font-size:16px;
+  color:var(--ink)
+}
+
+.chat-form input:focus-visible {
+  outline-offset:0
+}
+
+.send {
+  background:var(--brand);
+  color:#fff;
+  box-shadow:none;
+  width:44px;
+  height:44px
+}
+
+.faq .row {
+  min-height:52px
+}
+
+.faq-a {
+  padding:0 16px 14px;
+  color:var(--ink-2);
+  font-size:14px
+}
+
+.chev {
+  display:grid;
+  transition:transform .2s;
+  color:var(--ink-2)
+}
+
+.chev.up {
+  transform:rotate(180deg)
+}
+
+.chips-wrap {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px
+}

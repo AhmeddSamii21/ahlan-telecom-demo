@@ -1,0 +1,74 @@
+.scrim {
+  position:absolute;
+  inset:0;
+  z-index:40;
+  background:var(--scrim);
+  animation:fade .2s ease
+}
+
+.sheet {
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:0;
+  z-index:41;
+  max-height:92%;
+  display:flex;
+  flex-direction:column;
+  background:var(--surface);
+  border-radius:32px 32px 0 0;
+  box-shadow:0 -16px 50px #00000047;
+  animation:sheet-up .3s cubic-bezier(.2,.8,.2,1);
+  outline:none
+}
+
+.grab {
+  width:40px;
+  height:5px;
+  border-radius:3px;
+  background:var(--line);
+  margin:10px auto 2px;
+  flex:none
+}
+
+.sheet-head {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding-top:6px;
+  padding-bottom:8px;
+  flex:none
+}
+
+.sheet-head h2 {
+  font:700 21px var(--font-display)
+}
+
+.sheet-body {
+  overflow-y:auto;
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+  padding-top:4px;
+  padding-bottom:calc(22px + var(--safe-b, 0px))
+}
+
+.sheet-actions {
+  display:grid;
+  grid-template-columns:1fr 1.5fr;
+  gap:10px
+}
+
+@media(min-width:900px) {
+  .sheet {
+    left:50%;
+    right:auto;
+    top:50%;
+    bottom:auto;
+    transform:translate(-50%,-50%);
+    width:100%;
+    max-width:440px;
+    max-height:90%;
+    border-radius:32px
+  }
+}

@@ -1,0 +1,259 @@
+.hdr {
+  position:relative;
+  z-index:5;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding-top:10px;
+  padding-bottom:8px
+}
+
+.avatar {
+  width:40px;
+  height:40px;
+  border-radius:50%;
+  background:var(--magenta);
+  color:#fff;
+  display:grid;
+  place-items:center;
+  font:700 17px var(--font-display);
+  flex:none
+}
+
+.avatar.sm {
+  width:34px;
+  height:34px;
+  font-size:15px
+}
+
+.avatar.lg {
+  width:56px;
+  height:56px;
+  font-size:24px
+}
+
+.hdr-id {
+  flex:1;
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:3px
+}
+
+.hdr-id h1 {
+  font:700 18px/1.15 var(--font-display);
+  white-space:nowrap
+}
+
+.numbtn {
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  height:30px;
+  padding:0 8px 0 11px;
+  border-radius:15px;
+  background:var(--surface);
+  box-shadow:var(--shadow-1);
+  font-size:13px;
+  font-weight:650;
+  max-width:100%;
+  font-variant-numeric:tabular-nums
+}
+
+.numbtn span {
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis
+}
+
+.numbtn svg {
+  color:var(--ink-2)
+}
+
+.hdr-actions {
+  display:flex;
+  gap:8px
+}
+
+.ibtn {
+  position:relative;
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  background:var(--surface);
+  box-shadow:var(--shadow-1);
+  display:grid;
+  place-items:center;
+  flex:none;
+  transition:transform .12s
+}
+
+.ibtn:active {
+  transform:scale(.92)
+}
+
+.hdr .ibtn {
+  width:40px;
+  height:40px
+}
+
+.dotbadge {
+  position:absolute;
+  top:6px;
+  right:7px;
+  width:11px;
+  height:11px;
+  border-radius:50%;
+  background:var(--brand);
+  border:2px solid var(--surface)
+}
+
+.ibtn.sm {
+  width:34px;
+  height:34px;
+  box-shadow:none;
+  background:var(--surface-2)
+}
+
+.ibtn.ghost {
+  background:#fff3;
+  box-shadow:none;
+  color:#fff
+}
+
+.badge {
+  position:absolute;
+  top:-3px;
+  right:-3px;
+  min-width:19px;
+  height:19px;
+  padding:0 5px;
+  border-radius:10px;
+  background:var(--brand);
+  color:#fff;
+  font:700 11px/15px var(--font-body);
+  text-align:center;
+  border:2px solid var(--bg)
+}
+
+.nav-wrap {
+  padding:6px var(--gr) calc(10px + var(--safe-b, 0px)) var(--gl)
+}
+
+.nav {
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  background:var(--surface);
+  border-radius:32px;
+  padding:6px 4px;
+  box-shadow:0 14px 30px -12px #46143766,0 0 0 1px var(--line)
+}
+
+.nav button {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:2px;
+  padding:4px 0;
+  min-height:54px;
+  color:var(--ink-2);
+  font-size:11.5px;
+  font-weight:600;
+  text-align:center
+}
+
+.ni {
+  width:54px;
+  height:32px;
+  border-radius:16px;
+  display:grid;
+  place-items:center;
+  transition:background .2s,color .2s,transform .15s
+}
+
+.nav button:active .ni {
+  transform:scale(.92)
+}
+
+.nav button[aria-current=page] {
+  color:var(--ink);
+  font-weight:700
+}
+
+.nav button[aria-current=page] .ni {
+  background:var(--brand);
+  color:#fff
+}
+
+.sidebar {
+  display:none;
+  position:fixed;
+  inset:0 auto 0 0;
+  width:240px;
+  height:100%;
+  padding:18px 14px;
+  background:var(--surface);
+  border-right:1px solid var(--line);
+  flex-direction:column;
+  gap:18px;
+  overflow-y:auto;
+  z-index:6
+}
+
+.sidebar-brand {
+  font:700 24px/1.1 var(--font-display);
+  color:var(--brand);
+  padding:0 12px
+}
+
+.sidebar-nav {
+  display:flex;
+  flex-direction:column;
+  gap:6px
+}
+
+.side-tab {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  width:100%;
+  padding:10px 14px;
+  border-radius:999px;
+  color:var(--ink-2);
+  font-weight:600;
+  text-align:left;
+  transition:background .2s,color .2s
+}
+
+.side-tab:hover {
+  background:var(--surface-2)
+}
+
+.side-tab[aria-current=page] {
+  background:color-mix(in srgb, var(--brand) 10%, var(--surface));
+  color:var(--brand);
+  font-weight:700
+}
+
+@media(min-width:900px) {
+  .app {
+    display:grid;
+    grid-template-columns:240px 1fr;
+    grid-template-rows:auto 1fr
+  }
+  .hdr {
+    grid-column:2;
+    grid-row:1
+  }
+  .tab-scroll {
+    grid-column:2;
+    grid-row:2
+  }
+  .nav-wrap {
+    display:none
+  }
+  .sidebar {
+    display:flex
+  }
+}

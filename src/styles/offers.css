@@ -1,0 +1,279 @@
+.stack {
+  display:flex;
+  flex-direction:column;
+  gap:20px;
+  padding-top:6px;
+  padding-bottom:24px
+}
+
+.stack>* {
+  flex-shrink:0
+}
+
+.stack.tight {
+  gap:10px;
+  padding:0
+}
+
+.note {
+  display:flex;
+  gap:10px;
+  align-items:flex-start;
+  padding:12px 14px;
+  border-radius:18px;
+  background:var(--surface-2);
+  color:var(--ink-2);
+  font-size:13px
+}
+
+.note svg {
+  margin-top:1px
+}
+
+.chips-scroll {
+  display:flex;
+  gap:8px;
+  overflow-x:auto;
+  margin:0 calc(-1 * var(--gr)) 0 calc(-1 * var(--gl));
+  padding:2px var(--gr) 6px var(--gl);
+  scrollbar-width:none
+}
+
+.chips-scroll::-webkit-scrollbar {
+  display:none
+}
+
+.fchip {
+  flex:none;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  height:36px;
+  padding:0 14px;
+  border-radius:18px;
+  background:var(--surface);
+  box-shadow:var(--shadow-1);
+  font-weight:650;
+  font-size:14px
+}
+
+.fchip.on {
+  background:var(--ink);
+  color:var(--bg)
+}
+
+.offer-row {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:14px;
+  border-radius:26px;
+  background:var(--surface);
+  box-shadow:var(--shadow-1);
+  width:100%
+}
+
+.offer-price {
+  display:flex;
+  flex-direction:column;
+  align-items:flex-end;
+  gap:2px;
+  flex:none
+}
+
+.offer-price b {
+  font-size:15px;
+  font-variant-numeric:tabular-nums
+}
+
+.offer-price small {
+  color:var(--ink-2);
+  font-size:11.5px
+}
+
+.offer-price em {
+  font-style:normal;
+  font-size:11.5px;
+  font-weight:700;
+  color:var(--t6-fg);
+  background:var(--t6-bg);
+  padding:2px 8px;
+  border-radius:99px
+}
+
+@media(min-width:900px) {
+  .page-content {
+    max-width:1100px;
+    margin:0 auto
+  }
+
+  .page-content .stack.tight {
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:10px
+  }
+}
+
+.lead {
+  font-size:15.5px;
+  color:var(--ink-2)
+}
+
+.offer-hero {
+  position:relative;
+  overflow:hidden;
+  border-radius:34px 34px 34px 10px;
+  padding:22px 20px;
+  background:var(--offer-1);
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:6px;
+  min-height:200px;
+  justify-content:flex-end
+}
+
+.offer-hero>:not(.off-ring) {
+  position:relative;
+  z-index:1
+}
+
+.offer-hero h2 {
+  font:700 24px/1.15 var(--font-display)
+}
+
+.offer-hero b {
+  font:700 46px/1.05 var(--font-display)
+}
+
+.offer-hero small {
+  color:var(--ink-2)
+}
+
+.perks .ic {
+  width:32px;
+  height:32px
+}
+
+.perks .row {
+  min-height:52px
+}
+
+.sticky-cta {
+  position:sticky;
+  bottom:0;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  padding:10px 10px 10px 18px;
+  border-radius:34px;
+  background:var(--surface);
+  box-shadow:var(--shadow-1),0 0 0 1px var(--line)
+}
+
+.sticky-cta>div {
+  display:flex;
+  flex-direction:column
+}
+
+.sticky-cta small {
+  color:var(--ink-2);
+  font-size:12px
+}
+
+.sticky-cta b {
+  font:700 20px var(--font-display);
+  font-variant-numeric:tabular-nums
+}
+
+.sticky-cta .btn-lg {
+  width:auto;
+  flex:1;
+  height:52px
+}
+
+@media(min-width:900px) {
+  .view-host .page-body {
+    min-height:100%
+  }
+
+  .offer-layout {
+    align-items:stretch
+  }
+
+  .offer-layout .col {
+    min-height:100%
+  }
+
+  .offer-layout .sticky-cta {
+    margin-top:auto
+  }
+
+  .cart-layout .total {
+    position:sticky;
+    top:16px
+  }
+
+  .plan-options {
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    gap:10px
+  }
+
+  .plan-layout {
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    grid-template-areas:
+      "intro switch"
+      "addons switch"
+  }
+  .plan-intro {
+    grid-area:intro;
+    display:flex;
+    flex-direction:column
+  }
+  .plan-switch {
+    grid-area:switch;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    min-width:0
+  }
+  .plan-addons {
+    grid-area:addons;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    min-width:0
+  }
+  .reward-layout {
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    grid-template-areas:"intro details"
+  }
+  .reward-intro {
+    grid-area:intro;
+    display:flex;
+    flex-direction:column;
+    gap:20px
+  }
+  .reward-details {
+    grid-area:details;
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+    min-width:0
+  }
+}
+
+@media(min-width:1100px) {
+  .plan-options {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:12px
+  }
+}
+
+@media(min-width:1200px) {
+  .page-content .stack.tight.offer-grid {
+    grid-template-columns:repeat(3,minmax(0,1fr))
+  }
+}
