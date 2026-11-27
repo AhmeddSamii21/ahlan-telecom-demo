@@ -23,7 +23,7 @@
 
 .summary dd {
   font-weight:700;
-  text-align:right;
+  text-align:end;
   font-variant-numeric:tabular-nums
 }
 

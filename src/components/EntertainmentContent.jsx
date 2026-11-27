@@ -3,10 +3,12 @@ import { Icon } from './Icon.jsx'
 import ConfirmSheet from './ConfirmSheet.jsx'
 import { entertainment } from '../data/entertainment.js'
 import { useApp } from '../state/AppContext.jsx'
+import { useLang } from '../i18n/LanguageContext.jsx'
 import { formatEGP } from '../utils/format.js'
 
 export default function EntertainmentContent() {
   const { account, subscribe, cancelSub } = useApp()
+  const { lang, t, pick } = useLang()
   const [chosenId, setChosenId] = useState(null)
   const chosen = entertainment.find((item) => item.id === chosenId)
 
@@ -14,7 +16,7 @@ export default function EntertainmentContent() {
     <div className="stack">
       <p className="note">
         <Icon name="info" size={18} />
-        <span> Demo subscriptions with fictional services and prices.</span>
+        <span> {t('ent.note')}</span>
       </p>
 
       <div className="sub-list">
@@ -26,9 +28,9 @@ export default function EntertainmentContent() {
                 <Icon name={item.icon} size={24} />
               </span>
               <span className="row-main">
-                <strong>{item.title}</strong>
-                <small>{item.sub}</small>
-                <small className="price">{formatEGP(item.price)} / month</small>
+                <strong>{pick(item.title, lang)}</strong>
+                <small>{pick(item.sub, lang)}</small>
+                <small className="price">{t('ent.month', { amount: formatEGP(item.price) })}</small>
               </span>
               {active ? (
                 <>
@@ -37,9 +39,9 @@ export default function EntertainmentContent() {
                     type="button"
                     onClick={() => cancelSub(item.id)}
                   >
-                    Cancel
+                    {t('ent.cancel')}
                   </button>
-                  <span className="active-tag">Active</span>
+                  <span className="active-tag">{t('ent.active')}</span>
                 </>
               ) : (
                 <button
@@ -47,7 +49,7 @@ export default function EntertainmentContent() {
                   type="button"
                   onClick={() => setChosenId(item.id)}
                 >
-                  Subscribe
+                  {t('ent.subscribe')}
                 </button>
               )}
             </section>
@@ -57,15 +59,15 @@ export default function EntertainmentContent() {
 
       {chosen && (
         <ConfirmSheet
-          title="Subscribe"
+          title={t('ent.confirmTitle')}
           rows={[
-            ["Service", chosen.title],
-            ["Price", formatEGP(chosen.price) + " / month"],
-            ["First charge", "Today"]
+            [t('ent.labelService'), pick(chosen.title, lang)],
+            [t('ent.labelPrice'), t('ent.month', { amount: formatEGP(chosen.price) })],
+            [t('ent.firstCharge'), t('ent.today')]
           ]}
           cost={chosen.price}
-          confirmLabel={"Pay " + formatEGP(chosen.price)}
-          note="Cancel anytime. Simulation only."
+          confirmLabel={t('ent.pay', { amount: formatEGP(chosen.price) })}
+          note={t('ent.confirmNote')}
           onConfirm={() => {
             if (subscribe(chosen.id)) setChosenId(null)
           }}

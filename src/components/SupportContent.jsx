@@ -3,19 +3,17 @@ import { Icon } from './Icon.jsx'
 import SectionHeader from './SectionHeader.jsx'
 import { faq } from '../data/faq.js'
 import { useApp } from '../state/AppContext.jsx'
-import { formatBalance, formatNumber, formatPhone } from '../utils/format.js'
+import { useLang } from '../i18n/LanguageContext.jsx'
+import { formatEGP, formatNumber, formatPhone } from '../utils/format.js'
 import { getRemaining } from '../utils/usage.js'
 
-const quickPrompts = ['My balance', 'Data left', 'How do I recharge?']
+const quickPromptKeys = ['balance', 'data', 'recharge']
 
 export default function SupportContent() {
   const { account, getPlan, push, openRecharge } = useApp()
+  const { lang, t } = useLang()
   const [messages, setMessages] = useState(() => [
-    {
-      id: 1,
-      from: 'bot',
-      text: "Hi Ahmed, I'm the demo assistant. Ask about your balance, data or recharging."
-    }
+    { id: 1, from: 'bot', key: 'support.botHello' }
   ])
   const [text, setText] = useState('')
   const [openFaq, setOpenFaq] = useState(null)
@@ -35,24 +33,30 @@ export default function SupportContent() {
 
   const replyFor = (question) => {
     const lower = question.toLowerCase()
-    if (/balance|credit/.test(lower)) {
-      return `Your balance on ${formatPhone(account.number)} is EGP ${formatBalance(account.balance)}.`
+    if (/balance|credit|رصيد/.test(lower)) {
+      return {
+        key: 'support.replyBalance',
+        vars: { phone: formatPhone(account.number), amount: formatEGP(account.balance) }
+      }
     }
-    if (/data|gb|internet|usage/.test(lower)) {
+    if (/data|gb|internet|usage|بيانات|جيجا|استهلاك/.test(lower)) {
       const plan = getPlan(account.planId)
       const { totals, left } = getRemaining(account, plan)
-      return `You have ${left.data.toFixed(1)} GB of ${totals.data} GB left this cycle.`
+      return {
+        key: 'support.replyData',
+        vars: { left: left.data.toFixed(1), total: totals.data }
+      }
     }
-    if (/recharge|top ?up/.test(lower)) {
-      return "Tap Recharge on the home screen, pick an amount and confirm. It's a simulation, so nothing is charged."
+    if (/recharge|top ?up|شحن/.test(lower)) {
+      return { key: 'support.replyRecharge' }
     }
-    if (/bill|pay/.test(lower)) {
-      return 'Open Utilities from the home bubbles to pay demo bills from your balance.'
+    if (/bill|pay|فاتورة|دفع/.test(lower)) {
+      return { key: 'support.replyBill' }
     }
-    if (/point|reward/.test(lower)) {
-      return `You have ${formatNumber(account.points)} points. Open Rewards to redeem them.`
+    if (/point|reward|نقاط|مكافآت/.test(lower)) {
+      return { key: 'support.replyPoints', vars: { n: formatNumber(account.points) } }
     }
-    return "I'm a demo assistant, so I only know about balance, data, recharging, bills and points."
+    return { key: 'support.replyUnknown' }
   }
 
   const send = (value) => {
@@ -64,7 +68,7 @@ export default function SupportContent() {
     replyTimer.current = setTimeout(() => {
       setMessages((current) => [
         ...current,
-        { id: ++messageSeq.current, from: 'bot', text: replyFor(trimmed) }
+        { id: ++messageSeq.current, from: 'bot', ...replyFor(trimmed) }
       ])
       replyTimer.current = null
     }, 600)
@@ -74,18 +78,25 @@ export default function SupportContent() {
     <div className="stack">
       <div className="desk-cols cols-half">
         <div className="col">
-          <section className="card chat" aria-label="Chat with demo assistant">
+          <section className="card chat" aria-label={t('support.chatAria')}>
             <div className="chat-log" role="log" aria-live="polite">
               {messages.map((message) => (
-                <p className={'msg ' + message.from} key={message.id}>{message.text}</p>
+                <p className={'msg ' + message.from} key={message.id}>
+                  {message.text ?? t(message.key, message.vars)}
+                </p>
               ))}
               <div ref={endRef} />
             </div>
 
             <div className="chips-wrap">
-              {quickPrompts.map((prompt) => (
-                <button className="fchip" type="button" key={prompt} onClick={() => send(prompt)}>
-                  {prompt}
+              {quickPromptKeys.map((key) => (
+                <button
+                  className="fchip"
+                  type="button"
+                  key={key}
+                  onClick={() => send(t(`support.prompt.${key}`))}
+                >
+                  {t(`support.prompt.${key}`)}
                 </button>
               ))}
             </div>
@@ -99,12 +110,12 @@ export default function SupportContent() {
             >
               <input
                 value={text}
-                aria-label="Message"
-                placeholder="Type a message"
+                aria-label={t('support.messageAria')}
+                placeholder={t('support.placeholder')}
                 autoComplete="off"
                 onChange={(event) => setText(event.target.value)}
               />
-              <button className="ibtn send" type="submit" aria-label="Send message">
+              <button className="ibtn send" type="submit" aria-label={t('support.sendAria')}>
                 <Icon name="send" size={18} />
               </button>
             </form>
@@ -112,12 +123,12 @@ export default function SupportContent() {
         </div>
 
         <div className="col">
-          <SectionHeader title="Common questions" />
+          <SectionHeader title={t('support.faqTitle')} />
           <div className="card list">
             {faq.map((item, index) => {
               const open = openFaq === index
               return (
-                <div className="faq" key={item.q}>
+                <div className="faq" key={index}>
                   <button
                     className="row"
                     type="button"
@@ -125,13 +136,13 @@ export default function SupportContent() {
                     onClick={() => setOpenFaq(open ? null : index)}
                   >
                     <span className="row-main">
-                      <strong>{item.q}</strong>
+                      <strong>{pick(item.q, lang)}</strong>
                     </span>
                     <span className={'chev' + (open ? ' up' : '')}>
                       <Icon name="chev-d" size={18} />
                     </span>
                   </button>
-                  {open && <p className="faq-a">{item.a}</p>}
+                  {open && <p className="faq-a">{pick(item.a, lang)}</p>}
                 </div>
               )
             })}
@@ -139,14 +150,14 @@ export default function SupportContent() {
 
           <div className="two">
             <button className="btn btn-soft" type="button" onClick={() => push({ name: "usage" })}>
-              Check usage
+              {t('support.checkUsage')}
             </button>
             <button className="btn btn-soft" type="button" onClick={openRecharge}>
-              Recharge
+              {t('support.recharge')}
             </button>
           </div>
 
-          <p className="fine center">Demo support. There is no real hotline behind this page.</p>
+          <p className="fine center">{t('support.footer')}</p>
         </div>
       </div>
     </div>

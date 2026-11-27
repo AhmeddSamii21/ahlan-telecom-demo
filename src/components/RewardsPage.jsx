@@ -5,41 +5,43 @@ import Empty from './Empty.jsx'
 import SectionHeader from './SectionHeader.jsx'
 import ConfirmSheet from './ConfirmSheet.jsx'
 import { useApp } from '../state/AppContext.jsx'
+import { useLang } from '../i18n/LanguageContext.jsx'
 import { rewards } from '../data/rewards.js'
 import { formatNumber } from '../utils/format.js'
 import { getTierInfo } from '../utils/loyalty.js'
 
 export default function RewardsPage() {
   const { account, pop, openRecharge, redeem } = useApp()
+  const { lang, t, pick } = useLang()
   const [chosen, setChosen] = useState(null)
   const { tier, next, toNext, pct } = getTierInfo(account.points)
 
   return (
-    <Page title="Rewards" onBack={pop}>
+    <Page title={t('rewards.title')} onBack={pop}>
       <div className="desk-cols reward-layout">
         <div className="reward-intro">
-          <section className="loyal big" aria-label="Loyalty points">
+          <section className="loyal big" aria-label={t('rewards.loyaltyAria')}>
             <span className="bub b1" />
             <span className="bub b2" />
             <span className="bub b3" />
 
             <span className="eyebrow">
               <Icon name="star" size={14} />
-              {tier} member
+              {t('home.member', { tier: pick(tier, lang) })}
             </span>
             <div className="loyal-pts">
               <b data-testid="points">{formatNumber(account.points)}</b>
-              <span>points</span>
+              <span>{t('common.points')}</span>
             </div>
             {next ? (
               <div className="loyal-prog">
                 <div className="meter on-dark">
                   <i style={{ width: pct * 100 + '%' }} />
                 </div>
-                <small>{formatNumber(toNext)} pts to {next}</small>
+                <small>{t('home.toNext', { n: formatNumber(toNext), tier: pick(next, lang) })}</small>
               </div>
             ) : (
-              <small>Top tier reached</small>
+              <small>{t('home.topTier')}</small>
             )}
           </section>
 
@@ -48,15 +50,15 @@ export default function RewardsPage() {
               <Icon name="plus" size={20} />
             </span>
             <span className="row-main">
-              <strong>Earn 1 point per EGP</strong>
-              <small>Every demo recharge adds points</small>
+              <strong>{t('rewards.earnTitle')}</strong>
+              <small>{t('rewards.earnBody')}</small>
             </span>
             <Icon name="chev-r" size={18} />
           </button>
         </div>
 
         <div className="reward-details">
-          <SectionHeader title="Redeem" />
+          <SectionHeader title={t('rewards.redeem')} />
           <ul className="card list">
             {rewards.map((reward) => {
               const enabled = account.points >= reward.cost
@@ -66,31 +68,34 @@ export default function RewardsPage() {
                     <Icon name={reward.icon} size={20} />
                   </span>
                   <span className="row-main">
-                    <strong>{reward.title}</strong>
-                    <small>{reward.sub}</small>
+                    <strong>{pick(reward.title, lang)}</strong>
+                    <small>{pick(reward.sub, lang)}</small>
                   </span>
                   <button
                     className={'btn btn-sm' + (enabled ? ' btn-primary' : ' btn-soft')}
                     type="button"
                     disabled={!enabled}
-                    aria-label={`Redeem ${reward.title} for ${reward.cost} points`}
+                    aria-label={t('rewards.redeemAria', {
+                      title: pick(reward.title, lang),
+                      cost: reward.cost
+                    })}
                     onClick={() => setChosen(reward)}
                   >
                     {enabled
-                      ? `${formatNumber(reward.cost)} pts`
-                      : `Need ${formatNumber(reward.cost - account.points)}`}
+                      ? t('rewards.cost', { n: formatNumber(reward.cost) })
+                      : t('rewards.need', { n: formatNumber(reward.cost - account.points) })}
                   </button>
                 </li>
               )
             })}
           </ul>
 
-          <SectionHeader title="My rewards" />
+          <SectionHeader title={t('rewards.myRewards')} />
           {account.redeemed.length === 0 ? (
             <Empty
               icon="gift"
-              title="Nothing redeemed yet"
-              body="Vouchers you redeem show up here with their code."
+              title={t('rewards.emptyTitle')}
+              body={t('rewards.emptyBody')}
             />
           ) : (
             <ul className="card list">
@@ -100,8 +105,8 @@ export default function RewardsPage() {
                     <Icon name="ticket" size={20} />
                   </span>
                   <span className="row-main">
-                    <strong>{item.title}</strong>
-                    <small>{item.when}</small>
+                    <strong>{pick(item.title, lang)}</strong>
+                    <small>{pick(item.when, lang)}</small>
                   </span>
                   <code className="code">{item.code}</code>
                 </li>
@@ -113,13 +118,13 @@ export default function RewardsPage() {
 
       {chosen && (
         <ConfirmSheet
-          title="Redeem reward"
+          title={t('rewards.confirmTitle')}
           rows={[
-            ['Reward', chosen.title],
-            ['Cost', `${formatNumber(chosen.cost)} pts`],
-            ['Points after', `${formatNumber(account.points - chosen.cost)} pts`]
+            [t('rewards.labelReward'), pick(chosen.title, lang)],
+            [t('rewards.labelCost'), t('rewards.cost', { n: formatNumber(chosen.cost) })],
+            [t('rewards.labelAfter'), t('rewards.cost', { n: formatNumber(account.points - chosen.cost) })]
           ]}
-          confirmLabel="Redeem"
+          confirmLabel={t('rewards.confirmLabel')}
           onClose={() => setChosen(null)}
           onConfirm={() => {
             redeem(chosen)

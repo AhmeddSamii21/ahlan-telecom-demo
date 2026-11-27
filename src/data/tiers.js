@@ -1,1 +1,5 @@
-export const tiers = [{ name: "Silver", from: 0 }, { name: "Gold", from: 1500 }, { name: "Platinum", from: 4000 }]
+export const tiers = [
+  { name: { ar: "فضي", en: "Silver" }, from: 0 },
+  { name: { ar: "ذهبي", en: "Gold" }, from: 1500 },
+  { name: { ar: "بلاتيني", en: "Platinum" }, from: 4000 }
+]

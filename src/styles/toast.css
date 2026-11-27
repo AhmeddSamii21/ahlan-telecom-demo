@@ -1,7 +1,6 @@
 .toast-zone {
   position:absolute;
-  left:0;
-  right:0;
+  inset-inline:0;
   bottom:calc(104px + var(--safe-b, 0px));
   z-index:60;
   display:flex;
@@ -33,5 +32,5 @@
 .toast-act {
   font-weight:800;
   color:#ff9d95;
-  margin-left:4px
+  margin-inline-start:4px
 }

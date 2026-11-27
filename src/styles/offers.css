@@ -34,8 +34,10 @@
   display:flex;
   gap:8px;
   overflow-x:auto;
-  margin:0 calc(-1 * var(--gr)) 0 calc(-1 * var(--gl));
-  padding:2px var(--gr) 6px var(--gl);
+  margin-block:0;
+  margin-inline:calc(-1 * var(--gr)) calc(-1 * var(--gl));
+  padding-block:2px 6px;
+  padding-inline:var(--gr) var(--gl);
   scrollbar-width:none
 }
 

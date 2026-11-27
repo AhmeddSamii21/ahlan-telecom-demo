@@ -1,4 +1,8 @@
+import { useLang } from '../i18n/LanguageContext.jsx'
+import { formatNumber } from '../utils/format.js'
+
 export default function UsageRing({ pct, label, value, tint }) {
+  const { t } = useLang()
   const u = Math.min(1, Math.max(0, pct))
   const circumference = 2 * Math.PI * 24
   const rounded = Math.round(u * 100)
@@ -10,7 +14,7 @@ export default function UsageRing({ pct, label, value, tint }) {
         height="64"
         viewBox="0 0 64 64"
         role="img"
-        aria-label={`${label}: ${rounded}% remaining`}
+        aria-label={t('home.remaining', { label, n: rounded })}
       >
         <circle
           cx="32"
@@ -32,7 +36,7 @@ export default function UsageRing({ pct, label, value, tint }) {
           transform="rotate(-90 32 32)"
         />
         <text x="32" y="36" textAnchor="middle" className="ring-pct">
-          {rounded}%
+          {formatNumber(rounded)}%
         </text>
       </svg>
       <b>{label}</b>

@@ -3,47 +3,49 @@ import SectionHeader from '../SectionHeader.jsx'
 import UsageRing from '../UsageRing.jsx'
 import TxRow from '../TxRow.jsx'
 import { useApp } from '../../state/AppContext.jsx'
+import { useLang } from '../../i18n/LanguageContext.jsx'
 import { formatNumber } from '../../utils/format.js'
 import { getRemaining } from '../../utils/usage.js'
 
 export default function ActivitySection() {
   const { account, getPlan, push, goTab } = useApp()
+  const { t } = useLang()
   const { left, totals } = getRemaining(account, getPlan(account.planId))
 
   return (
     <section className="activity-section">
-      <SectionHeader title="Account activity" badge="Demo" />
+      <SectionHeader title={t('home.accountActivity')} badge={t('common.demo')} />
 
       <button
         className="card usage-card"
         type="button"
-        aria-label="Open usage details"
+        aria-label={t('home.openUsage')}
         onClick={() => push({ name: 'usage' })}
       >
         <UsageRing
           pct={left.data / totals.data}
-          label="Data"
-          value={left.data.toFixed(1) + ' GB left'}
+          label={t('home.data')}
+          value={t('home.gbLeft', { n: left.data.toFixed(1) })}
           tint="var(--ring-1)"
         />
         <UsageRing
           pct={left.minutes / totals.minutes}
-          label="Minutes"
-          value={formatNumber(left.minutes) + ' left'}
+          label={t('home.minutes')}
+          value={t('home.left', { n: formatNumber(left.minutes) })}
           tint="var(--ring-2)"
         />
         <UsageRing
           pct={left.sms / totals.sms}
-          label="SMS"
-          value={formatNumber(left.sms) + ' left'}
+          label={t('home.sms')}
+          value={t('home.left', { n: formatNumber(left.sms) })}
           tint="var(--ring-3)"
         />
       </button>
 
       <div className="sub-h">
-        <h3>Recent</h3>
+        <h3>{t('home.recent')}</h3>
         <button className="link" type="button" onClick={() => goTab('payments')}>
-          See all
+          {t('home.seeAll')}
           <Icon name="chev-r" size={16} />
         </button>
       </div>
@@ -53,8 +55,8 @@ export default function ActivitySection() {
           <div className="empty-ic">
             <Icon name="receipt" size={26} />
           </div>
-          <strong>No activity yet</strong>
-          <p>Recharges, bills and purchases will show up here.</p>
+          <strong>{t('home.noActivity')}</strong>
+          <p>{t('home.noActivityBody')}</p>
         </div>
       ) : (
         <ul className="card list">

@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react'
+import { useLang, translate } from '../i18n/LanguageContext.jsx'
 import { lines } from '../data/lines.js'
 import { navTabs } from '../data/navTabs.js'
 import { offers } from '../data/offers.js'
@@ -11,6 +12,17 @@ import { round2 } from '../utils/money.js'
 import { formatEGP, formatPhone } from '../utils/format.js'
 
 const AppContext = createContext(null)
+
+// Bilingual text for state entries (history, notifications) so a language switch
+// translates them without touching any app logic.
+const bi = (key, vars) => ({
+  ar: translate(key, vars, 'ar'),
+  en: translate(key, vars, 'en')
+})
+const biVars = (key, makeVars) => ({
+  ar: translate(key, makeVars('ar'), 'ar'),
+  en: translate(key, makeVars('en'), 'en')
+})
 
 const freshAccounts = () => lines.map((line) => JSON.parse(JSON.stringify(line)))
 
@@ -37,6 +49,7 @@ const readTheme = () => {
 }
 
 export function AppProvider({ children }) {
+  const { lang, t, pick } = useLang()
   const [accounts, setAccounts] = useState(freshAccounts)
   const [activeId, setActiveId] = useState('a1')
   const account = accounts.find((item) => item.id === activeId)
@@ -134,7 +147,7 @@ export function AppProvider({ children }) {
   const pushNotif = useCallback((title, body, icon, go) => {
     const id = `n-demo-${++notifSeq.current}`
     setNotifs((current) => [
-      { id, title, body, when: 'Just now', read: false, icon, go },
+      { id, title, body, when: bi('common.justNow'), read: false, icon, go },
       ...current
     ])
   }, [])
@@ -188,21 +201,21 @@ export function AppProvider({ children }) {
         id: redeemedId,
         title: reward.title,
         code,
-        when: 'Just now'
+        when: bi('common.justNow')
       }, ...active.redeemed],
       tx: [{
         id: txId,
         title: reward.title,
-        sub: 'Redeemed with points',
+        sub: bi('rewards.txSub'),
         amount: reward.kind === 'credit' ? value : 0,
         points: -reward.cost,
-        when: 'Just now',
+        when: bi('common.justNow'),
         kind: 'reward'
       }, ...active.tx]
     }))
-    toast(`${reward.title} redeemed. Code ${code}`)
+    toast(t('toast.redeemed', { title: pick(reward.title, lang), code }))
     return { ok: true, code }
-  }, [toast, updateActive])
+  }, [lang, pick, t, toast, updateActive])
 
   const spend = useCallback((amount, title, sub, kind) => {
     const current = stateRef.current.accounts.find((item) => item.id === stateRef.current.activeId)
@@ -233,8 +246,8 @@ export function AppProvider({ children }) {
         ))
         : [...current, { id, qty: 1 }]
     })
-    toast(`${item.title} added to cart`)
-  }, [toast])
+    toast(t('toast.addedToCart', { title: pick(item.title, lang) }))
+  }, [lang, pick, t, toast])
 
   const setQty = useCallback((id, qty) => {
     setCart((current) => (qty <= 0
@@ -247,32 +260,40 @@ export function AppProvider({ children }) {
   const checkout = useCallback(() => {
     const n = 4800 + Math.floor(Math.random() * 190)
     const { count, total } = cartTotals(cartRef.current)
-    if (!spend(total, "Shop order #" + n, count + " item" + (count === 1 ? "" : "s"), "purchase")) return false
+    const title = bi('shop.txOrder', { n })
+    const sub = bi(count === 1 ? 'shop.txItemOne' : 'shop.txItemMany', { count })
+    if (!spend(total, title, sub, 'purchase')) return false
 
     setCart([])
     pushNotif(
-      "Order placed",
-      "Demo order #" + n + " for " + formatEGP(total) + " is being prepared.",
-      "bag"
+      bi('shop.notifTitle'),
+      biVars('shop.notifBody', (language) => ({
+        n,
+        amount: formatEGP(total, language)
+      })),
+      'bag'
     )
-    toast("Order #" + n + " placed. Paid from your balance.")
+    toast(t('toast.orderPlaced', { n }))
     return true
-  }, [pushNotif, spend, toast])
+  }, [pushNotif, spend, t, toast])
 
   const payBill = useCallback((id) => {
     const bill = bills.find((item) => item.id === id)
     if (!bill) return false
-    if (!spend(bill.amount, bill.title + " bill", bill.sub, "bill")) return false
+    const title = pick(bill.title, lang)
+    if (!spend(bill.amount, bi('payments.txBill', { title }), bill.sub, 'bill')) return false
 
     updateActive((active) => ({ ...active, paidBills: [...active.paidBills, id] }))
-    toast(bill.title + " bill paid")
+    toast(t('toast.billPaid', { title }))
     return true
-  }, [spend, toast, updateActive])
+  }, [lang, pick, spend, t, toast, updateActive])
 
   const activateOffer = useCallback((id) => {
     const offer = offers.find((item) => item.id === id)
     if (!offer) return false
-    if (!spend(offer.price, offer.title, 'Offer activated', 'offer')) return false
+    const title = pick(offer.title, lang)
+    const validity = pick(offer.validity, lang)
+    if (!spend(offer.price, title, t('offers.txSub'), 'offer')) return false
 
     updateActive((active) => {
       const grant = offer.grant || {}
@@ -286,20 +307,20 @@ export function AppProvider({ children }) {
         }
       }
     })
-    toast(`${offer.title} activated`)
-    pushNotif(`${offer.title} is active`, `Valid ${offer.validity.toLowerCase()}.`, 'tag')
+    toast(t('toast.offerActivated', { title }))
+    pushNotif(t('offers.activeNotifTitle', { title }), t('offers.activeNotifBody', { validity }), 'tag')
     return true
-  }, [pushNotif, spend, toast, updateActive])
+  }, [lang, pick, pushNotif, spend, t, toast, updateActive])
 
   const subscribe = useCallback((id) => {
     const item = entertainment.find((entry) => entry.id === id)
     if (!item) return false
-    if (!spend(item.price, item.title, "Monthly subscription", "sub")) return false
+    if (!spend(item.price, item.title, bi('ent.txSub'), 'sub')) return false
 
     updateActive((active) => ({ ...active, subs: [...active.subs, id] }))
-    toast(`${item.title} subscribed`)
+    toast(t('toast.subscribed', { title: pick(item.title, lang) }))
     return true
-  }, [spend, toast, updateActive])
+  }, [lang, pick, spend, t, toast, updateActive])
 
   const cancelSub = useCallback((id) => {
     const item = entertainment.find((entry) => entry.id === id)
@@ -307,22 +328,24 @@ export function AppProvider({ children }) {
       ...active,
       subs: active.subs.filter((entry) => entry !== id)
     }))
-    toast(`${item.title} cancelled. It stays active until the end of the month.`, 'info')
-  }, [toast, updateActive])
+    toast(t('toast.subscriptionCancelled', { title: pick(item.title, lang) }), 'info')
+  }, [lang, pick, t, toast, updateActive])
 
   const setAutoRecharge = useCallback((on) => {
     updateActive((active) => ({ ...active, autoRecharge: on }))
-    toast(on ? 'Auto-recharge is on' : 'Auto-recharge is off')
-  }, [toast, updateActive])
+    toast(t(on ? 'toast.autoRechargeOn' : 'toast.autoRechargeOff'))
+  }, [t, toast, updateActive])
 
   const changePlan = useCallback((planId) => {
     const plan = plans.find((item) => item.id === planId)
     if (!plan) return false
     updateActive((active) => ({ ...active, planId }))
-    toast(`Switched to ${plan.name}`)
-    if (pushNotif) pushNotif('Plan changed', `You are now on ${plan.name} (demo).`, 'sliders')
+    toast(t('toast.planChanged', { name: plan.name }))
+    if (pushNotif) {
+      pushNotif(t('plan.changedNotifTitle'), t('plan.changedNotifBody', { name: plan.name }), 'sliders')
+    }
     return true
-  }, [pushNotif, toast, updateActive])
+  }, [pushNotif, t, toast, updateActive])
 
   const recharge = useCallback((amount) => {
     const current = stateRef.current.accounts.find((item) => item.id === stateRef.current.activeId)
@@ -333,7 +356,7 @@ export function AppProvider({ children }) {
       sub: 'Demo top-up',
       amount: amount,
       points: amount,
-      when: 'Just now',
+      when: bi('common.justNow'),
       kind: 'recharge'
     }
 
@@ -345,8 +368,12 @@ export function AppProvider({ children }) {
     }))
 
     pushNotif(
-      'Recharge complete',
-      `${formatEGP(amount)} added to ${formatPhone(current.number)} (demo). You earned ${amount} points.`,
+      bi('recharge.notifTitle'),
+      biVars('recharge.notifBody', (language) => ({
+        amount: formatEGP(amount, language),
+        phone: formatPhone(current.number),
+        points: amount
+      })),
       'wallet',
       'payments'
     )
@@ -359,8 +386,8 @@ export function AppProvider({ children }) {
     const target = stateRef.current.accounts.find((item) => item.id === id)
     stateRef.current = { ...stateRef.current, activeId: id }
     setActiveId(id)
-    toast(`Switched to ${target.label}, ${formatPhone(target.number)}`, 'info')
-  }, [toast])
+    toast(t('toast.switchedAccount', { label: pick(target.label, lang), number: formatPhone(target.number) }), 'info')
+  }, [lang, pick, t, toast])
 
   const resetDemo = useCallback(() => {
     const fresh = freshAccounts()
@@ -375,8 +402,8 @@ export function AppProvider({ children }) {
     setOfferCat('All')
     setRechargeOpen(false)
     setTab('home')
-    toast('Demo data reset', 'info')
-  }, [toast])
+    toast(t('toast.demoReset'), 'info')
+  }, [t, toast])
 
   return (
     <AppContext.Provider

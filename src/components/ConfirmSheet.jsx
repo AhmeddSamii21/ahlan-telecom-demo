@@ -1,8 +1,9 @@
 import { Icon } from './Icon.jsx'
 import Sheet from './Sheet.jsx'
 import { useApp } from '../state/AppContext.jsx'
+import { useLang } from '../i18n/LanguageContext.jsx'
 import { round2 } from '../utils/money.js'
-import { formatBalance } from '../utils/format.js'
+import { formatEGP } from '../utils/format.js'
 
 export default function ConfirmSheet({
   title,
@@ -14,6 +15,7 @@ export default function ConfirmSheet({
   note
 }) {
   const { account, openRecharge } = useApp()
+  const { t } = useLang()
   const shortBy = round2(cost - account.balance)
   const notEnough = cost > 0 && shortBy > 0
 
@@ -28,11 +30,11 @@ export default function ConfirmSheet({
         ))}
         {cost > 0 && (
           <div>
-            <dt>Balance after</dt>
+            <dt>{t('confirm.balanceAfter')}</dt>
             <dd>
               {notEnough
-                ? 'Not enough balance'
-                : 'EGP ' + formatBalance(account.balance - cost)}
+                ? t('confirm.notEnough')
+                : formatEGP(account.balance - cost)}
             </dd>
           </div>
         )}
@@ -41,7 +43,7 @@ export default function ConfirmSheet({
       {notEnough && (
         <p className="warn-note" role="alert">
           <Icon name="info" size={18} />
-          <span> You are EGP {formatBalance(shortBy)} short. Recharge first, then come back to finish.</span>
+          <span>{t('confirm.shortBy', { amount: formatEGP(shortBy) })}</span>
         </p>
       )}
 
@@ -49,7 +51,7 @@ export default function ConfirmSheet({
 
       <div className="sheet-actions">
         <button className="btn btn-soft" type="button" onClick={onClose}>
-          Cancel
+          {t('common.cancel')}
         </button>
         {notEnough ? (
           <button
@@ -61,7 +63,7 @@ export default function ConfirmSheet({
             }}
           >
             <Icon name="plus" size={18} />
-            Recharge
+            {t('common.recharge')}
           </button>
         ) : (
           <button className="btn btn-primary" type="button" autoFocus onClick={onConfirm}>

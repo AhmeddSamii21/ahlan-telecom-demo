@@ -1,37 +1,37 @@
 ﻿export const serviceCategories = [
   {
     id: "shopping",
-    label: "Shopping",
+    label: { ar: "التسوق", en: "Shopping" },
     icon: "bag",
     tint: 1,
-    blurb: "Accessories and devices"
+    blurb: { ar: "إكسسوارات وأجهزة", en: "Accessories and devices" }
   },
   {
     id: "utilities",
-    label: "Utilities",
+    label: { ar: "المرافق", en: "Utilities" },
     icon: "bolt",
     tint: 4,
-    blurb: "Pay water, gas, electricity"
+    blurb: { ar: "دفع المياه والغاز والكهرباء", en: "Pay water, gas, electricity" }
   },
   {
     id: "payments",
-    label: "Payments",
+    label: { ar: "المدفوعات", en: "Payments" },
     icon: "card",
     tint: 2,
-    blurb: "History and top-ups"
+    blurb: { ar: "السجل وعمليات الشحن", en: "History and top-ups" }
   },
   {
     id: "entertainment",
-    label: "Entertainment",
+    label: { ar: "الترفيه", en: "Entertainment" },
     icon: "play",
     tint: 3,
-    blurb: "Streaming and games"
+    blurb: { ar: "بث وألعاب", en: "Streaming and games" }
   },
   {
     id: "support",
-    label: "Support",
+    label: { ar: "الدعم", en: "Support" },
     icon: "headset",
     tint: 5,
-    blurb: "Help and chat"
+    blurb: { ar: "مساعدة ومحادثة", en: "Help and chat" }
   }
 ];

@@ -1,12 +1,12 @@
 ﻿export const lines = [
   {
     id: "a1",
-    label: "Personal line",
+    label: { ar: "خط شخصي", en: "Personal line" },
     number: "01012345678",
     planId: "ahlan",
     balance: 145.5,
     points: 1250,
-    renews: "28 Oct",
+    renews: { ar: "28 أكتوبر", en: "28 Oct" },
     used: {
       data: 11.4,
       minutes: 186,
@@ -33,56 +33,56 @@
     tx: [
       {
         id: "t1",
-        title: "Recharge",
-        sub: "Demo top-up",
+        title: { ar: "شحن", en: "Recharge" },
+        sub: { ar: "شحن تجريبي", en: "Demo top-up" },
         amount: 50,
         points: 50,
-        when: "Yesterday",
+        when: { ar: "أمس", en: "Yesterday" },
         kind: "recharge"
       },
       {
         id: "t2",
-        title: "Social Boost",
-        sub: "7-day add-on",
+        title: { ar: "تعزيز التواصل الاجتماعي", en: "Social Boost" },
+        sub: { ar: "إضافة لمدة 7 أيام", en: "7-day add-on" },
         amount: -20,
-        when: "11 Oct",
+        when: { ar: "11 أكتوبر", en: "11 Oct" },
         kind: "offer"
       },
       {
         id: "t3",
-        title: "Water bill",
-        sub: "Greater Cairo, demo",
+        title: { ar: "فاتورة المياه", en: "Water bill" },
+        sub: { ar: "القاهرة الكبرى، تجريبي", en: "Greater Cairo, demo" },
         amount: -62.5,
-        when: "9 Oct",
+        when: { ar: "9 أكتوبر", en: "9 Oct" },
         kind: "bill"
       },
       {
         id: "t4",
-        title: "Recharge",
-        sub: "Demo top-up",
+        title: { ar: "شحن", en: "Recharge" },
+        sub: { ar: "شحن تجريبي", en: "Demo top-up" },
         amount: 100,
         points: 100,
-        when: "6 Oct",
+        when: { ar: "6 أكتوبر", en: "6 Oct" },
         kind: "recharge"
       },
       {
         id: "t5",
-        title: "Phone case",
-        sub: "Order #4821",
+        title: { ar: "غلاف هاتف", en: "Phone case" },
+        sub: { ar: "طلب رقم 4821", en: "Order #4821" },
         amount: -85,
-        when: "2 Oct",
+        when: { ar: "2 أكتوبر", en: "2 Oct" },
         kind: "purchase"
       }
     ]
   },
   {
     id: "a2",
-    label: "Work line",
+    label: { ar: "خط عمل", en: "Work line" },
     number: "01187654321",
     planId: "flex100",
     balance: 62.25,
     points: 480,
-    renews: "3 Nov",
+    renews: { ar: "3 نوفمبر", en: "3 Nov" },
     used: {
       data: 27.9,
       minutes: 412,
@@ -109,27 +109,27 @@
     tx: [
       {
         id: "u1",
-        title: "Flex 100 renewal",
-        sub: "Monthly plan fee",
+        title: { ar: "تجديد Flex 100", en: "Flex 100 renewal" },
+        sub: { ar: "رسوم الباقة الشهرية", en: "Monthly plan fee" },
         amount: -100,
-        when: "3 Oct",
+        when: { ar: "3 أكتوبر", en: "3 Oct" },
         kind: "offer"
       },
       {
         id: "u2",
-        title: "Recharge",
-        sub: "Auto-recharge",
+        title: { ar: "شحن", en: "Recharge" },
+        sub: { ar: "شحن تلقائي", en: "Auto-recharge" },
         amount: 100,
         points: 100,
-        when: "3 Oct",
+        when: { ar: "3 أكتوبر", en: "3 Oct" },
         kind: "recharge"
       },
       {
         id: "u3",
-        title: "International Calls 60",
-        sub: "30-day pack",
+        title: { ar: "مكالمات دولية 60", en: "International Calls 60" },
+        sub: { ar: "باقة 30 يومًا", en: "30-day pack" },
         amount: -80,
-        when: "28 Sep",
+        when: { ar: "28 سبتمبر", en: "28 Sep" },
         kind: "offer"
       }
     ]

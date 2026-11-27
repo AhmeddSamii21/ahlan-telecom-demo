@@ -1,9 +1,12 @@
 import { Icon } from './Icon.jsx'
+import LanguageButton from './LanguageButton.jsx'
 import { useApp } from '../state/AppContext.jsx'
+import { useLang } from '../i18n/LanguageContext.jsx'
 import { formatPhone } from '../utils/format.js'
 
 export default function Header() {
   const { account, name, letter, unread, cartCount, push } = useApp()
+  const { t } = useLang()
 
   return (
     <header className="hdr gut">
@@ -18,7 +21,7 @@ export default function Header() {
         <button
           className="ibtn"
           type="button"
-          aria-label="Search"
+          aria-label={t('header.search')}
           onClick={() => push({ name: "search" })}
         >
           <Icon name="search" />
@@ -26,7 +29,7 @@ export default function Header() {
         <button
           className="ibtn"
           type="button"
-          aria-label={"Cart, " + cartCount + " item" + (cartCount === 1 ? "" : "s")}
+          aria-label={t(cartCount === 1 ? 'header.cartOne' : 'header.cartMany', { count: cartCount })}
           onClick={() => push({ name: "cart" })}
         >
           <Icon name="cart" />
@@ -35,12 +38,15 @@ export default function Header() {
         <button
           className="ibtn"
           type="button"
-          aria-label={unread > 0 ? `Notifications, ${unread} unread` : 'Notifications'}
+          aria-label={unread > 0
+            ? t('header.notificationsUnread', { count: unread })
+            : t('header.notifications')}
           onClick={() => push({ name: 'notifications' })}
         >
           <Icon name="bell" />
           {unread > 0 && <span className="dotbadge" aria-hidden="true" />}
         </button>
+        <LanguageButton />
       </div>
     </header>
   )

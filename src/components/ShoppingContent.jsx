@@ -1,16 +1,18 @@
 import { Icon } from './Icon.jsx'
 import { shopItems } from '../data/shopItems.js'
 import { useApp } from '../state/AppContext.jsx'
+import { useLang } from '../i18n/LanguageContext.jsx'
 import { formatEGP } from '../utils/format.js'
 
 export default function ShoppingContent() {
   const { cart, addToCart, push } = useApp()
+  const { lang, t, pick } = useLang()
 
   return (
     <div className="stack">
       <p className="note">
         <Icon name="info" size={18} />
-        <span> Demo catalogue. Items are added to your cart and paid from your line balance.</span>
+        <span> {t('shop.note')}</span>
       </p>
 
       <div className="prod-grid">
@@ -21,18 +23,18 @@ export default function ShoppingContent() {
               <i className="prod-ic">
                 <Icon name={item.icon} size={30} />
               </i>
-              <strong>{item.title}</strong>
-              <small>{item.sub}</small>
+              <strong>{pick(item.title, lang)}</strong>
+              <small>{pick(item.sub, lang)}</small>
               <div className="prod-foot">
                 <b>{formatEGP(item.price)}</b>
                 <button
                   className="btn btn-primary btn-xs"
                   type="button"
-                  aria-label={"Add " + item.title + " to cart"}
+                  aria-label={t('shop.addAria', { title: pick(item.title, lang) })}
                   onClick={() => addToCart(item.id)}
                 >
                   <Icon name="plus" size={15} />
-                  {qty > 0 ? qty : 'Add'}
+                  {qty > 0 ? qty : t('shop.add')}
                 </button>
               </div>
             </article>
@@ -42,7 +44,7 @@ export default function ShoppingContent() {
 
       <button className="btn btn-soft" type="button" onClick={() => push({ name: "cart" })}>
         <Icon name="cart" size={18} />
-        Open cart
+        {t('shop.openCart')}
       </button>
     </div>
   )

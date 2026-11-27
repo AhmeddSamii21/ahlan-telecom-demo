@@ -22,14 +22,14 @@
 
 .msg.bot {
   background:var(--surface-2);
-  border-bottom-left-radius:6px;
+  border-end-start-radius:6px;
   align-self:flex-start
 }
 
 .msg.me {
   background:var(--brand);
   color:#fff;
-  border-bottom-right-radius:6px;
+  border-end-end-radius:6px;
   align-self:flex-end
 }
 

@@ -11,9 +11,11 @@ import RechargeSheet from './components/RechargeSheet.jsx'
 import Toast from './components/Toast.jsx'
 import { navTabs } from './data/navTabs.js'
 import { useApp } from './state/AppContext.jsx'
+import { useLang } from './i18n/LanguageContext.jsx'
 
 export default function App() {
   const { tab, goTab, rechargeOpen } = useApp()
+  const { lang, pick } = useLang()
   const activeTab = navTabs.find((item) => item.id === tab)
 
   return (
@@ -35,7 +37,7 @@ export default function App() {
               <More />
             ) : (
               <div className="page">
-                <h2 className="tab-title">{activeTab.label}</h2>
+                <h2 className="tab-title">{pick(activeTab?.label, lang)}</h2>
               </div>
             )}
           </div>

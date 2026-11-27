@@ -1,9 +1,11 @@
 import { Icon } from '../Icon.jsx'
 import { serviceCategories } from '../../data/serviceCategories.js'
 import { useApp } from '../../state/AppContext.jsx'
+import { useLang } from '../../i18n/LanguageContext.jsx'
 
 export default function QuickServices() {
   const { push } = useApp()
+  const { lang, t, pick } = useLang()
 
   return (
     <section className="bubbles">
@@ -17,7 +19,7 @@ export default function QuickServices() {
           <i className={'t' + service.tint}>
             <Icon name={service.icon} size={26} />
           </i>
-          <span>{service.label}</span>
+          <span>{t(`service.${service.id}`, {}, pick(service.label, lang))}</span>
         </button>
       ))}
     </section>

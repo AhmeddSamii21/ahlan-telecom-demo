@@ -1,10 +1,17 @@
 import { Icon } from './Icon.jsx'
+import LanguageButton from './LanguageButton.jsx'
 import { navTabs } from '../data/navTabs.js'
+import { useLang } from '../i18n/LanguageContext.jsx'
 
 export default function Sidebar({ activeId, onSelect }) {
+  const { lang, pick } = useLang()
+
   return (
     <aside className="sidebar">
-      <div className="sidebar-brand">Ahlan</div>
+      <div className="sidebar-top">
+        <div className="sidebar-brand">Ahlan</div>
+        <LanguageButton />
+      </div>
       <nav className="sidebar-nav">
         {navTabs.map((tab) => (
           <button
@@ -15,7 +22,7 @@ export default function Sidebar({ activeId, onSelect }) {
             onClick={() => onSelect(tab.id)}
           >
             <Icon name={tab.icon} />
-            {tab.label}
+            {pick(tab.label, lang)}
           </button>
         ))}
       </nav>

@@ -62,8 +62,7 @@ svg {
 }
 
 .gut {
-  padding-left:var(--gl);
-  padding-right:var(--gr)
+  padding-inline:var(--gl) var(--gr)
 }
 
 .stage {
@@ -106,4 +105,15 @@ svg {
 .tab-title {
   font:700 28px/1.1 var(--font-display);
   letter-spacing:-.01em
+}
+
+/* Direction-aware icon and switch behaviour. */
+html[dir=rtl] svg[data-icon="chev-r"],
+html[dir=rtl] svg[data-icon="chev-l"],
+html[dir=rtl] svg[data-icon="arrow-r"] {
+  transform:scaleX(-1)
+}
+
+html[dir=rtl] .toggle.on span {
+  transform:translateX(-20px)
 }

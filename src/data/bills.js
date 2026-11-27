@@ -1,34 +1,34 @@
 export const bills = [
   {
     id: "b-water",
-    title: "Water",
-    sub: "Account ending 4417",
+    title: { ar: "المياه", en: "Water" },
+    sub: { ar: "حساب ينتهي بـ 4417", en: "Account ending 4417" },
     amount: 78.5,
-    due: "Due in 5 days",
+    due: { ar: "يستحق خلال 5 أيام", en: "Due in 5 days" },
     icon: "droplet"
   },
   {
     id: "b-gas",
-    title: "Natural gas",
-    sub: "Account ending 0932",
+    title: { ar: "الغاز الطبيعي", en: "Natural gas" },
+    sub: { ar: "حساب ينتهي بـ 0932", en: "Account ending 0932" },
     amount: 54,
-    due: "Due in 9 days",
+    due: { ar: "يستحق خلال 9 أيام", en: "Due in 9 days" },
     icon: "flame"
   },
   {
     id: "b-elec",
-    title: "Electricity",
-    sub: "Account ending 7710",
+    title: { ar: "الكهرباء", en: "Electricity" },
+    sub: { ar: "حساب ينتهي بـ 7710", en: "Account ending 7710" },
     amount: 312,
-    due: "Due in 3 days",
+    due: { ar: "يستحق خلال 3 أيام", en: "Due in 3 days" },
     icon: "bolt"
   },
   {
     id: "b-net",
-    title: "Home internet",
-    sub: "Account ending 2205",
+    title: { ar: "إنترنت المنزل", en: "Home internet" },
+    sub: { ar: "حساب ينتهي بـ 2205", en: "Account ending 2205" },
     amount: 230,
-    due: "Due in 12 days",
+    due: { ar: "يستحق خلال 12 يومًا", en: "Due in 12 days" },
     icon: "wifi"
   }
 ];

@@ -1,7 +1,9 @@
 import { useEffect, useRef } from 'react'
 import { Icon } from './Icon.jsx'
+import { useLang } from '../i18n/LanguageContext.jsx'
 
 export default function Sheet({ title, onClose, children }) {
+  const { t } = useLang()
   const sheetRef = useRef(null)
 
   useEffect(() => {
@@ -36,7 +38,7 @@ export default function Sheet({ title, onClose, children }) {
         <div className="grab" />
         <div className="sheet-head gut">
           <h2>{title}</h2>
-          <button className="ibtn sm" type="button" aria-label="Close" onClick={onClose}>
+          <button className="ibtn sm" type="button" aria-label={t('common.close')} onClick={onClose}>
             <Icon name="close" size={18} />
           </button>
         </div>

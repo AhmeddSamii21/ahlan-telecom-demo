@@ -3,8 +3,11 @@ import QuickServices from '../components/home/QuickServices.jsx'
 import BalanceCard from '../components/home/BalanceCard.jsx'
 import OffersSection from '../components/home/OffersSection.jsx'
 import ActivitySection from '../components/home/ActivitySection.jsx'
+import { useLang } from '../i18n/LanguageContext.jsx'
 
 export default function Home() {
+  const { t } = useLang()
+
   return (
     <div className="page">
       <div className="home">
@@ -24,7 +27,7 @@ export default function Home() {
           <ActivitySection />
         </div>
         <p className="home-foot fine center">
-          Demo app with sample data. Not affiliated with any operator.
+          {t('home.footer')}
         </p>
       </div>
     </div>

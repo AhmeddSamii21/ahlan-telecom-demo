@@ -1,27 +1,27 @@
 export const navTabs = [
   {
     id: "home",
-    label: "Home",
+    label: { ar: "الرئيسية", en: "Home" },
     icon: "home"
   },
   {
     id: "services",
-    label: "Services",
+    label: { ar: "الخدمات", en: "Services" },
     icon: "grid"
   },
   {
     id: "offers",
-    label: "Offers",
+    label: { ar: "العروض", en: "Offers" },
     icon: "tag"
   },
   {
     id: "payments",
-    label: "Payments",
+    label: { ar: "المدفوعات", en: "Payments" },
     icon: "wallet"
   },
   {
     id: "more",
-    label: "More",
+    label: { ar: "المزيد", en: "More" },
     icon: "dots"
   }
 ];

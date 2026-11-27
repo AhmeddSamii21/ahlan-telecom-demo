@@ -1,5 +1,6 @@
 import { createRoot } from 'react-dom/client'
 import App from './App.jsx'
+import { LanguageProvider } from './i18n/LanguageContext.jsx'
 import { AppProvider } from './state/AppContext.jsx'
 import './styles/tokens.css'
 import './styles/base.css'
@@ -27,7 +28,9 @@ import './styles/support.css'
 import './styles/search.css'
 
 createRoot(document.getElementById('root')).render(
-  <AppProvider>
-    <App />
-  </AppProvider>
+  <LanguageProvider>
+    <AppProvider>
+      <App />
+    </AppProvider>
+  </LanguageProvider>
 )

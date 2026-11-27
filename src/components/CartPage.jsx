@@ -5,39 +5,41 @@ import Empty from './Empty.jsx'
 import ConfirmSheet from './ConfirmSheet.jsx'
 import { shopItems } from '../data/shopItems.js'
 import { useApp } from '../state/AppContext.jsx'
+import { useLang } from '../i18n/LanguageContext.jsx'
 import { formatEGP } from '../utils/format.js'
 
 export default function CartPage() {
   const { cart, cartCount, cartTotal, pop, replace, setQty, checkout } = useApp()
+  const { lang, t, pick } = useLang()
   const [showConfirm, setShowConfirm] = useState(false)
   const [placed, setPlaced] = useState(false)
 
   if (cart.length === 0) {
     return (
-      <Page title="Cart" onBack={pop}>
+      <Page title={t('cart.title')} onBack={pop}>
         {placed ? (
           <Empty
             icon="check"
-            title="Order placed"
-            body="Your demo order is on its way. Track it from Payments history."
+            title={t('cart.placedTitle')}
+            body={t('cart.placedBody')}
             action={
               <button className="btn btn-soft btn-sm" type="button" onClick={pop}>
-                Back to home
+                {t('cart.backHome')}
               </button>
             }
           />
         ) : (
           <Empty
             icon="cart"
-            title="Your cart is empty"
-            body="Browse accessories and devices to add some items."
+            title={t('cart.emptyTitle')}
+            body={t('cart.emptyBody')}
             action={
               <button
                 className="btn btn-primary btn-sm"
                 type="button"
                 onClick={() => replace({ name: "service", id: "shopping" })}
               >
-                Open shop
+                {t('cart.openShop')}
               </button>
             }
           />
@@ -47,12 +49,12 @@ export default function CartPage() {
   }
 
   return (
-    <Page title="Cart" onBack={pop}>
+    <Page title={t('cart.title')} onBack={pop}>
       <div className="desk-cols cols-side cart-layout">
         <div className="col">
           <p className="note">
             <Icon name="info" size={18} />
-            <span> Demo items. Checkout pays from your line balance.</span>
+            <span> {t('cart.note')}</span>
           </p>
 
           <ul className="card list">
@@ -64,13 +66,13 @@ export default function CartPage() {
                     <Icon name={item.icon} size={20} />
                   </span>
                   <span className="row-main">
-                    <strong>{item.title}</strong>
-                    <small>{formatEGP(item.price)} · {item.sub}</small>
+                    <strong>{pick(item.title, lang)}</strong>
+                    <small>{formatEGP(item.price)} · {pick(item.sub, lang)}</small>
                   </span>
                   <span className="stepper">
                     <button
                       type="button"
-                      aria-label={"Remove one " + item.title}
+                      aria-label={t('cart.removeOne', { title: pick(item.title, lang) })}
                       onClick={() => setQty(entry.id, entry.qty - 1)}
                     >
                       <Icon name={entry.qty === 1 ? "trash" : "minus"} size={16} />
@@ -78,7 +80,7 @@ export default function CartPage() {
                     <b aria-live="polite">{entry.qty}</b>
                     <button
                       type="button"
-                      aria-label={"Add one " + item.title}
+                      aria-label={t('cart.addOne', { title: pick(item.title, lang) })}
                       onClick={() => setQty(entry.id, entry.qty + 1)}
                     >
                       <Icon name="plus" size={16} />
@@ -93,19 +95,19 @@ export default function CartPage() {
         <div className="col">
           <div className="card total">
             <div>
-              <span>{cartCount} item{cartCount === 1 ? "" : "s"}</span>
+              <span>{t(cartCount === 1 ? 'cart.itemOne' : 'cart.itemMany', { count: cartCount })}</span>
               <b>{formatEGP(cartTotal)}</b>
             </div>
             <div>
-              <span>Delivery</span>
-              <b>Free (demo)</b>
+              <span>{t('cart.delivery')}</span>
+              <b>{t('cart.free')}</b>
             </div>
             <button
               className="btn btn-primary btn-lg"
               type="button"
               onClick={() => setShowConfirm(true)}
             >
-              Checkout, {formatEGP(cartTotal)}
+              {t('cart.checkout', { amount: formatEGP(cartTotal) })}
             </button>
           </div>
         </div>
@@ -113,15 +115,15 @@ export default function CartPage() {
 
       {showConfirm && (
         <ConfirmSheet
-          title="Confirm order"
+          title={t('cart.confirmTitle')}
           rows={[
-            ["Items", cartCount],
-            ["Total", formatEGP(cartTotal)],
-            ["Pay with", "Line balance (demo)"]
+            [t('cart.labelItems'), cartCount],
+            [t('cart.labelTotal'), formatEGP(cartTotal)],
+            [t('cart.labelPayWith'), t('cart.lineBalance')]
           ]}
           cost={cartTotal}
-          confirmLabel="Place order"
-          note="Simulation only. No real payment is made."
+          confirmLabel={t('cart.placeOrder')}
+          note={t('cart.confirmNote')}
           onConfirm={() => {
             if (checkout()) {
               setShowConfirm(false)

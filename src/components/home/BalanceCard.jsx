@@ -1,9 +1,11 @@
 import { Icon } from '../Icon.jsx'
 import { useApp } from '../../state/AppContext.jsx'
+import { useLang } from '../../i18n/LanguageContext.jsx'
 import { formatBalance } from '../../utils/format.js'
 
 export default function BalanceCard() {
   const { account, hide, toggleHide, getPlan, openRecharge, push } = useApp()
+  const { t, lang, pick } = useLang()
 
   return (
     <section className="bal">
@@ -15,15 +17,17 @@ export default function BalanceCard() {
         <h2 className="bal-plan">{getPlan(account.planId).name}</h2>
         <div className="chips">
           <span className="chip">
-            <i className="dot" />Active
+            <i className="dot" />{t('common.active')}
           </span>
-          <span className="chip">Renews {account.renews}</span>
+          <span className="chip">
+            {t('home.renews', { date: pick(account.renews, lang) })}
+          </span>
         </div>
         <button
           className="ibtn ghost"
           type="button"
           aria-pressed={hide}
-          aria-label={hide ? 'Show balance' : 'Hide balance'}
+          aria-label={t(hide ? 'home.showBalance' : 'home.hideBalance')}
           onClick={toggleHide}
         >
           <Icon name={hide ? 'eye-off' : 'eye'} />
@@ -31,26 +35,26 @@ export default function BalanceCard() {
       </div>
 
       <div className="bal-amt" aria-live="polite">
-        <small>Available balance</small>
+        <small>{t('home.availableBalance')}</small>
         <div>
-          <span className="cur">EGP</span>
+          <span className="cur">{t('common.currency')}</span>
           <b data-testid="balance">{hide ? '••••' : formatBalance(account.balance)}</b>
         </div>
       </div>
 
       <button className="btn btn-white btn-lg" type="button" onClick={openRecharge}>
         <Icon name="plus" />
-        Recharge
+        {t('common.recharge')}
       </button>
 
       <div className="bal-sec">
         <button className="btn btn-glass" type="button" onClick={() => push({ name: 'usage' })}>
           <Icon name="chart" />
-          Usage
+          {t('home.usage')}
         </button>
         <button className="btn btn-glass" type="button" onClick={() => push({ name: 'plan' })}>
           <Icon name="sliders" />
-          Manage plan
+          {t('home.managePlan')}
         </button>
       </div>
     </section>

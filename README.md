@@ -2,7 +2,7 @@
 
 A fictional telecom self-service portal built as a portfolio live demo. The brand, people, numbers, offers and prices are fictional. Nothing reaches a real telecom account, and this project is not affiliated with any real telecom operator.
 
-Expected live demo: https://AhmeddSamii21.github.io/ahlan-telecom-demo/
+Live demo: https://ahmeddsamii21.github.io/ahlan-telecom-demo/
 
 ## Features
 

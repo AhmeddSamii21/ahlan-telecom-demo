@@ -1,16 +1,16 @@
 export const rewards = [
   {
     id: "r-delivery",
-    title: "Free delivery",
-    sub: "On your next shop order",
+    title: { ar: "توصيل مجاني", en: "Free delivery" },
+    sub: { ar: "في طلبك القادم من المتجر", en: "On your next shop order" },
     cost: 150,
     icon: "truck",
     kind: "voucher"
   },
   {
     id: "r-data",
-    title: "1 GB bonus data",
-    sub: "Added to this line instantly",
+    title: { ar: "1 جيجا بيانات إضافية", en: "1 GB bonus data" },
+    sub: { ar: "تُضاف إلى خطك فورًا", en: "Added to this line instantly" },
     cost: 250,
     icon: "wifi",
     kind: "data",
@@ -18,8 +18,8 @@ export const rewards = [
   },
   {
     id: "r-credit",
-    title: "EGP 10 call credit",
-    sub: "Added to your balance",
+    title: { ar: "رصيد مكالمات 10 ج.م", en: "EGP 10 call credit" },
+    sub: { ar: "يُضاف إلى رصيدك", en: "Added to your balance" },
     cost: 400,
     icon: "wallet",
     kind: "credit",
@@ -27,16 +27,16 @@ export const rewards = [
   },
   {
     id: "r-coffee",
-    title: "Coffee voucher",
-    sub: "At partner cafes, demo",
+    title: { ar: "قسيمة قهوة", en: "Coffee voucher" },
+    sub: { ar: "في المقاهي الشريكة، تجريبي", en: "At partner cafes, demo" },
     cost: 500,
     icon: "cup",
     kind: "voucher"
   },
   {
     id: "r-cinema",
-    title: "Cinema ticket",
-    sub: "2D, any weekday, demo",
+    title: { ar: "تذكرة سينما", en: "Cinema ticket" },
+    sub: { ar: "ثنائية الأبعاد، أي يوم عمل، تجريبي", en: "2D, any weekday, demo" },
     cost: 900,
     icon: "ticket",
     kind: "voucher"

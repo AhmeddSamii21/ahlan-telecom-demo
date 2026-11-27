@@ -1,5 +1,6 @@
 import { Icon } from './Icon.jsx'
 import { useApp } from '../state/AppContext.jsx'
+import { useLang } from '../i18n/LanguageContext.jsx'
 import { formatEGP } from '../utils/format.js'
 
 const byCategory = {
@@ -11,7 +12,8 @@ const byCategory = {
 
 export default function OfferRow({ offer }) {
   const { account, push } = useApp()
-  const { icon, tint } = byCategory[offer.cat]
+  const { lang, t, pick } = useLang()
+  const { icon, tint } = byCategory[pick(offer.cat, 'en')]
   const active = account.offers.includes(offer.id)
 
   return (
@@ -24,12 +26,12 @@ export default function OfferRow({ offer }) {
         <Icon name={icon} size={24} />
       </i>
       <span className="row-main">
-        <strong>{offer.title}</strong>
-        <small>{offer.short} · {offer.validity}</small>
+        <strong>{pick(offer.title, lang)}</strong>
+        <small>{pick(offer.short, lang)} · {pick(offer.validity, lang)}</small>
       </span>
       <span className="offer-price">
         <b>{formatEGP(offer.price)}</b>
-        {active ? <em>Active</em> : <small>demo</small>}
+        {active ? <em>{t('common.active')}</em> : <small>{t('common.demo')}</small>}
       </span>
     </button>
   )

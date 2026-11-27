@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { useApp } from '../state/AppContext.jsx'
+import { useLang } from '../i18n/LanguageContext.jsx'
 import { offers } from '../data/offers.js'
 import { serviceCategories } from '../data/serviceCategories.js'
 import OfferDetails from './OfferDetails.jsx'
@@ -19,6 +20,7 @@ import SearchPage from './SearchPage.jsx'
 
 export default function ViewHost() {
   const { views, pop } = useApp()
+  const { lang, t, pick } = useLang()
   const view = views[views.length - 1]
 
   useEffect(() => {
@@ -97,7 +99,7 @@ export default function ViewHost() {
 
     return (
       <div className="view-host">
-        <Page title={category.label} onBack={pop}>
+        <Page title={pick(category.label, lang)} onBack={pop}>
           {view.id === 'payments' ? (
             <PaymentsContent />
           ) : view.id === 'shopping' ? (
@@ -111,8 +113,8 @@ export default function ViewHost() {
           ) : (
             <Empty
               icon={category.icon}
-              title="Coming soon"
-              body="This service is being built."
+              title={t('common.comingSoon')}
+              body={t('common.serviceBeingBuilt')}
             />
           )}
         </Page>
@@ -120,15 +122,19 @@ export default function ViewHost() {
     )
   }
 
-  const title = view.name.charAt(0).toUpperCase() + view.name.slice(1)
+  const title = t(
+    `common.view.${view.name}`,
+    {},
+    view.name.charAt(0).toUpperCase() + view.name.slice(1)
+  )
 
   return (
     <div className="view-host">
       <Page title={title} onBack={pop}>
         <Empty
           icon="info"
-          title="Coming soon"
-          body="This screen is being built."
+          title={t('common.comingSoon')}
+          body={t('common.beingBuilt')}
         />
       </Page>
     </div>

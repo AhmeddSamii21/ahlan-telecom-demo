@@ -73,6 +73,7 @@ export function Icon({ name, size = 22, stroke = 1.8 }) {
       strokeLinejoin="round"
       aria-hidden="true"
       focusable="false"
+      data-icon={name}
       dangerouslySetInnerHTML={{ __html: icons[name] || icons.info }}
     />
   );

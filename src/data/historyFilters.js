@@ -1,7 +1,7 @@
 export const historyFilters = [
   {
     id: "all",
-    label: "All",
+    label: { ar: "الكل", en: "All" },
     kinds: [
       "recharge",
       "bill",
@@ -13,21 +13,21 @@ export const historyFilters = [
   },
   {
     id: "recharge",
-    label: "Recharges",
+    label: { ar: "عمليات الشحن", en: "Recharges" },
     kinds: [
       "recharge"
     ]
   },
   {
     id: "bill",
-    label: "Bills",
+    label: { ar: "الفواتير", en: "Bills" },
     kinds: [
       "bill"
     ]
   },
   {
     id: "buy",
-    label: "Purchases",
+    label: { ar: "المشتريات", en: "Purchases" },
     kinds: [
       "purchase",
       "offer",
@@ -36,7 +36,7 @@ export const historyFilters = [
   },
   {
     id: "reward",
-    label: "Rewards",
+    label: { ar: "المكافآت", en: "Rewards" },
     kinds: [
       "reward"
     ]

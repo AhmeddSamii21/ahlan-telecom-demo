@@ -7,6 +7,6 @@
 
 @media(min-width:900px) {
   .view-host {
-    left:240px
+    inset-inline-start:240px
   }
 }

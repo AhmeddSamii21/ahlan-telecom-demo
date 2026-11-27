@@ -5,10 +5,12 @@ import Toggle from './Toggle.jsx'
 import TxRow from './TxRow.jsx'
 import { historyFilters } from '../data/historyFilters.js'
 import { useApp } from '../state/AppContext.jsx'
-import { formatBalance, formatPhone } from '../utils/format.js'
+import { useLang } from '../i18n/LanguageContext.jsx'
+import { formatEGP, formatPhone } from '../utils/format.js'
 
 export default function PaymentsContent() {
   const { account, openRecharge, push, setAutoRecharge } = useApp()
+  const { lang, t, pick } = useLang()
   const [filter, setFilter] = useState('all')
   const activeFilter = historyFilters.find((item) => item.id === filter)
   const transactions = account.tx.filter((tx) => activeFilter.kinds.includes(tx.kind))
@@ -19,18 +21,18 @@ export default function PaymentsContent() {
         <div className="col">
           <section className="wallet card">
             <div>
-              <small>Line balance, {formatPhone(account.number)}</small>
-              <b>EGP {formatBalance(account.balance)}</b>
+              <small>{t('payments.lineBalance', { phone: formatPhone(account.number) })}</small>
+              <b>{formatEGP(account.balance)}</b>
             </div>
             <button className="btn btn-primary btn-sm" type="button" onClick={openRecharge}>
               <Icon name="plus" size={16} />
-              Recharge
+              {t('payments.recharge')}
             </button>
           </section>
 
           <p className="note">
             <Icon name="shield" size={18} />
-            <span> Demo wallet. No card details are asked for and nothing reaches a real account.</span>
+            <span> {t('payments.demoWallet')}</span>
           </p>
 
           <div className="quick4">
@@ -38,25 +40,25 @@ export default function PaymentsContent() {
               <i className="ic t1">
                 <Icon name="wallet" size={20} />
               </i>
-              <span>Recharge</span>
+              <span>{t('payments.recharge')}</span>
             </button>
             <button type="button" onClick={() => push({ name: "service", id: "utilities" })}>
               <i className="ic t4">
                 <Icon name="bolt" size={20} />
               </i>
-              <span>Pay bills</span>
+              <span>{t('payments.payBills')}</span>
             </button>
             <button type="button" onClick={() => push({ name: "rewards" })}>
               <i className="ic t2">
                 <Icon name="gift" size={20} />
               </i>
-              <span>Rewards</span>
+              <span>{t('payments.rewards')}</span>
             </button>
             <button type="button" onClick={() => push({ name: "cart" })}>
               <i className="ic t3">
                 <Icon name="cart" size={20} />
               </i>
-              <span>Cart</span>
+              <span>{t('payments.cart')}</span>
             </button>
           </div>
 
@@ -66,13 +68,13 @@ export default function PaymentsContent() {
                 <Icon name="refresh" size={20} />
               </span>
               <span className="row-main">
-                <strong>Auto-recharge</strong>
-                <small>Add EGP 100 when balance drops under EGP 20 (demo)</small>
+                <strong>{t('payments.autoRecharge')}</strong>
+                <small>{t('payments.autoRechargeSub')}</small>
               </span>
               <Toggle
                 on={account.autoRecharge}
                 onChange={setAutoRecharge}
-                label="Auto-recharge"
+                label={t('payments.autoRecharge')}
               />
             </div>
           </div>
@@ -80,10 +82,10 @@ export default function PaymentsContent() {
 
         <div className="col">
           <div className="sub-h">
-            <h3>History</h3>
+            <h3>{t('payments.history')}</h3>
           </div>
 
-          <div className="chips-scroll" role="tablist" aria-label="History filter">
+          <div className="chips-scroll" role="tablist" aria-label={t('payments.historyFilter')}>
             {historyFilters.map((item) => (
               <button
                 key={item.id}
@@ -93,7 +95,7 @@ export default function PaymentsContent() {
                 className={'fchip' + (filter === item.id ? ' on' : '')}
                 onClick={() => setFilter(item.id)}
               >
-                {item.label}
+                {pick(item.label, lang)}
               </button>
             ))}
           </div>
@@ -107,8 +109,8 @@ export default function PaymentsContent() {
           ) : (
             <Empty
               icon="receipt"
-              title="Nothing here yet"
-              body="Transactions in this category will appear once you make one."
+              title={t('payments.emptyTitle')}
+              body={t('payments.emptyBody')}
             />
           )}
         </div>

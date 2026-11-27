@@ -1,14 +1,18 @@
 import { Icon } from '../Icon.jsx'
 import { useApp } from '../../state/AppContext.jsx'
+import { useLang } from '../../i18n/LanguageContext.jsx'
 import { formatNumber } from '../../utils/format.js'
 import { getTierInfo } from '../../utils/loyalty.js'
 
 export default function LoyaltyCard() {
   const { account, push } = useApp()
+  const { t, lang, pick } = useLang()
   const { tier, next, toNext, pct } = getTierInfo(account.points)
+  const tierLabel = pick(tier, lang)
+  const nextLabel = next ? pick(next, lang) : ''
 
   return (
-    <section className="loyal" aria-label="Loyalty points">
+    <section className="loyal" aria-label={t('home.loyaltyLabel')}>
       <span className="bub b1" />
       <span className="bub b2" />
       <span className="bub b3" />
@@ -16,21 +20,21 @@ export default function LoyaltyCard() {
       <div className="loyal-main">
         <span className="eyebrow">
           <Icon name="star" size={14} />
-          {tier} member
+          {t('home.member', { tier: tierLabel })}
         </span>
         <div className="loyal-pts">
           <b>{formatNumber(account.points)}</b>
-          <span>points</span>
+          <span>{t('common.points')}</span>
         </div>
         {next ? (
           <div className="loyal-prog">
             <div className="meter on-dark">
               <i style={{ width: pct * 100 + '%' }} />
             </div>
-            <small>{formatNumber(toNext)} pts to {next}</small>
+            <small>{t('home.toNext', { n: formatNumber(toNext), tier: nextLabel })}</small>
           </div>
         ) : (
-          <small>Top tier reached</small>
+          <small>{t('home.topTier')}</small>
         )}
       </div>
 
@@ -40,7 +44,7 @@ export default function LoyaltyCard() {
         onClick={() => push({ name: 'rewards' })}
       >
         <Icon name="gift" size={17} />
-        View rewards
+        {t('home.viewRewards')}
       </button>
     </section>
   )

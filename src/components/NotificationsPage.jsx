@@ -2,9 +2,11 @@ import { Icon } from './Icon.jsx'
 import Page from './Page.jsx'
 import Empty from './Empty.jsx'
 import { useApp } from '../state/AppContext.jsx'
+import { useLang } from '../i18n/LanguageContext.jsx'
 
 export default function NotificationsPage() {
   const { notifs, unread, markAllRead, markRead, clearNotifs, push, goTab, pop } = useApp()
+  const { lang, t, pick } = useLang()
 
   const open = (item) => {
     markRead(item.id)
@@ -16,19 +18,19 @@ export default function NotificationsPage() {
 
   return (
     <Page
-      title="Notifications"
+      title={t('notifs.title')}
       onBack={pop}
       right={notifs.length > 0 ? (
         <button className="link" type="button" disabled={unread === 0} onClick={markAllRead}>
-          Mark all read
+          {t('notifs.markAll')}
         </button>
       ) : undefined}
     >
       {notifs.length === 0 ? (
         <Empty
           icon="bell"
-          title="You're all caught up"
-          body="New alerts about your balance, bills and offers will appear here."
+          title={t('notifs.emptyTitle')}
+          body={t('notifs.emptyBody')}
         />
       ) : (
         <>
@@ -44,18 +46,18 @@ export default function NotificationsPage() {
                     <Icon name={item.icon} size={20} />
                   </span>
                   <span className="row-main">
-                    <strong>{item.title}</strong>
-                    <small>{item.body}</small>
-                    <small className="when">{item.when}</small>
+                    <strong>{pick(item.title, lang)}</strong>
+                    <small>{pick(item.body, lang)}</small>
+                    <small className="when">{pick(item.when, lang)}</small>
                   </span>
-                  {!item.read && <span className="udot" aria-label="Unread" />}
+                  {!item.read && <span className="udot" aria-label={t('notifs.unread')} />}
                 </button>
               </li>
             ))}
           </ul>
           <button className="btn btn-soft btn-sm self" type="button" onClick={clearNotifs}>
             <Icon name="trash" size={16} />
-            Clear all
+            {t('notifs.clearAll')}
           </button>
         </>
       )}

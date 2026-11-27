@@ -5,12 +5,13 @@ import SectionHeader from '../components/SectionHeader.jsx'
 import Segmented from '../components/Segmented.jsx'
 import Toggle from '../components/Toggle.jsx'
 import { useApp } from '../state/AppContext.jsx'
+import { useLang } from '../i18n/LanguageContext.jsx'
 import { formatNumber, formatPhone } from '../utils/format.js'
 
 const themeOptions = [
-  { id: 'system', label: 'Auto' },
-  { id: 'light', label: 'Light' },
-  { id: 'dark', label: 'Dark' }
+  { id: 'system', label: { ar: 'تلقائي', en: 'Auto' } },
+  { id: 'light', label: { ar: 'فاتح', en: 'Light' } },
+  { id: 'dark', label: { ar: 'داكن', en: 'Dark' } }
 ]
 
 export default function More() {
@@ -27,13 +28,14 @@ export default function More() {
     push,
     getPlan
   } = useApp()
+  const { lang, t, pick } = useLang()
   const [offerAlerts, setOfferAlerts] = useState(true)
   const [billReminders, setBillReminders] = useState(true)
   const [confirming, setConfirming] = useState(false)
 
   return (
     <div className="page page-content gut stack">
-      <h1 className="tab-title">More</h1>
+      <h1 className="tab-title">{t('more.title')}</h1>
 
       <div className="desk-cols cols-half">
         <div className="col">
@@ -41,12 +43,12 @@ export default function More() {
             <span className="avatar lg">{letter}</span>
             <div>
               <strong>{name}</strong>
-              <small>{account.label}, {formatPhone(account.number)}</small>
+              <small>{pick(account.label, lang)}, {formatPhone(account.number)}</small>
             </div>
           </section>
 
-          <SectionHeader title="My lines" />
-          <div className="card list" role="radiogroup" aria-label="Switch line">
+          <SectionHeader title={t('more.myLines')} />
+          <div className="card list" role="radiogroup" aria-label={t('more.switchLine')}>
             {accounts.map((item) => (
               <button
                 key={item.id}
@@ -60,54 +62,54 @@ export default function More() {
                   <Icon name="phone" size={20} />
                 </span>
                 <span className="row-main">
-                  <strong>{item.label}</strong>
+                  <strong>{pick(item.label, lang)}</strong>
                   <small>{formatPhone(item.number)} · {getPlan(item.planId).name}</small>
                 </span>
                 <span className="row-right">
-                  {item.id === activeId && <span className="active-tag static">Selected</span>}
+                  {item.id === activeId && <span className="active-tag static">{t('more.selected')}</span>}
                 </span>
               </button>
             ))}
           </div>
 
-          <SectionHeader title="Shortcuts" />
+          <SectionHeader title={t('more.shortcuts')} />
           <div className="card list">
             <NavRow
               icon="gift"
               tint={2}
-              title="Rewards"
-              sub={`${formatNumber(account.points)} points`}
+              title={t('more.rewards')}
+              sub={t('common.pointsCount', { n: formatNumber(account.points) })}
               onClick={() => push({ name: "rewards" })}
             />
             <NavRow
               icon="bell"
               tint={3}
-              title="Notifications"
+              title={t('more.notifications')}
               onClick={() => push({ name: "notifications" })}
             />
             <NavRow
               icon="headset"
               tint={5}
-              title="Help and support"
+              title={t('more.support')}
               onClick={() => push({ name: "service", id: "support" })}
             />
           </div>
         </div>
 
         <div className="col">
-          <SectionHeader title="Preferences" />
+          <SectionHeader title={t('more.preferences')} />
           <div className="card list">
             <div className="row stackrow">
               <span className="ic t1">
                 <Icon name="palette" size={20} />
               </span>
               <span className="row-main">
-                <strong>Appearance</strong>
+                <strong>{t('more.appearance')}</strong>
               </span>
               <Segmented
-                label="Appearance"
+                label={t('more.appearance')}
                 value={theme}
-                options={themeOptions}
+                options={themeOptions.map((option) => ({ ...option, label: pick(option.label, lang) }))}
                 onChange={setTheme}
               />
             </div>
@@ -116,12 +118,12 @@ export default function More() {
                 <Icon name="tag" size={20} />
               </span>
               <span className="row-main">
-                <strong>Offer alerts</strong>
+                <strong>{t('more.offerAlerts')}</strong>
               </span>
               <Toggle
                 on={offerAlerts}
                 onChange={setOfferAlerts}
-                label="Offer alerts"
+                label={t('more.offerAlerts')}
               />
             </div>
             <div className="row">
@@ -129,37 +131,33 @@ export default function More() {
                 <Icon name="receipt" size={20} />
               </span>
               <span className="row-main">
-                <strong>Bill reminders</strong>
+                <strong>{t('more.billReminders')}</strong>
               </span>
               <Toggle
                 on={billReminders}
                 onChange={setBillReminders}
-                label="Bill reminders"
+                label={t('more.billReminders')}
               />
             </div>
           </div>
 
-          <SectionHeader title="About this demo" />
+          <SectionHeader title={t('more.aboutTitle')} />
           <div className="card about">
-            <p>
-              This is a design prototype with fictional people, numbers, offers and prices.
-              Recharges, bills and purchases are simulated on your device and never reach a
-              telecom account. It is not affiliated with any real telecom operator.
-            </p>
+            <p>{t('more.aboutBody')}</p>
             {confirming ? (
               <div className="inline-confirm" role="alert">
-                <span>Reset all demo data?</span>
+                <span>{t('more.resetQuestion')}</span>
                 <button className="btn btn-soft btn-sm" type="button" onClick={() => setConfirming(false)}>
-                  Keep
+                  {t('more.keep')}
                 </button>
                 <button className="btn btn-primary btn-sm" type="button" onClick={resetDemo}>
-                  Reset
+                  {t('more.reset')}
                 </button>
               </div>
             ) : (
               <button className="btn btn-soft btn-sm" type="button" onClick={() => setConfirming(true)}>
                 <Icon name="refresh" size={16} />
-                Reset demo data
+                {t('more.resetData')}
               </button>
             )}
           </div>

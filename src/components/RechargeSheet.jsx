@@ -3,10 +3,12 @@ import { Icon } from './Icon.jsx'
 import Sheet from './Sheet.jsx'
 import { rechargeAmounts } from '../data/rechargeAmounts.js'
 import { useApp } from '../state/AppContext.jsx'
-import { formatBalance, formatEGP, formatPhone } from '../utils/format.js'
+import { useLang } from '../i18n/LanguageContext.jsx'
+import { formatEGP, formatPhone } from '../utils/format.js'
 
 export default function RechargeSheet() {
   const { account, closeRecharge, recharge } = useApp()
+  const { t } = useLang()
   const [step, setStep] = useState('pick')
   const [amount, setAmount] = useState(50)
   const [newBalance, setNewBalance] = useState(account.balance)
@@ -17,11 +19,11 @@ export default function RechargeSheet() {
   }
 
   return (
-    <Sheet title="Recharge" onClose={closeRecharge}>
+    <Sheet title={t('recharge.title')} onClose={closeRecharge}>
       {step === 'pick' && (
         <>
-          <p>Choose an amount for <b>{formatPhone(account.number)}</b></p>
-          <div className="amounts" role="radiogroup" aria-label="Recharge amount">
+          <p>{t('recharge.choose', { phone: <b>{formatPhone(account.number)}</b> })}</p>
+          <div className="amounts" role="radiogroup" aria-label={t('recharge.amountLabel')}>
             {rechargeAmounts.map((value, index) => (
               <button
                 key={value}
@@ -31,18 +33,18 @@ export default function RechargeSheet() {
                 className={'amt-chip' + (value === amount ? ' on' : '') + (index >= 3 ? ' wide' : '')}
                 onClick={() => setAmount(value)}
               >
-                <small>EGP</small>
+                <small>{t('common.currency')}</small>
                 <b>{value}</b>
               </button>
             ))}
           </div>
           <p className="preview">
-            Balance after: <b>EGP {formatBalance(account.balance + amount)}</b>
+            {t('recharge.balanceAfter', { amount: <b>{formatEGP(account.balance + amount)}</b> })}
           </p>
           <button className="btn btn-primary btn-lg" type="button" onClick={() => setStep('confirm')}>
-            Continue
+            {t('recharge.continue')}
           </button>
-          <p className="fine center">Demo only. No payment details are requested.</p>
+          <p className="fine center">{t('recharge.demoOnly')}</p>
         </>
       )}
 
@@ -50,32 +52,29 @@ export default function RechargeSheet() {
         <>
           <dl className="summary">
             <div>
-              <dt>Line</dt>
+              <dt>{t('recharge.line')}</dt>
               <dd>{formatPhone(account.number)}</dd>
             </div>
             <div>
-              <dt>Amount</dt>
+              <dt>{t('recharge.amount')}</dt>
               <dd>{formatEGP(amount)}</dd>
             </div>
             <div>
-              <dt>Points earned</dt>
-              <dd>+{amount} pts</dd>
+              <dt>{t('recharge.pointsEarned')}</dt>
+              <dd>{t('common.ptsPlus', { n: amount })}</dd>
             </div>
             <div>
-              <dt>New balance</dt>
-              <dd>EGP {formatBalance(account.balance + amount)}</dd>
+              <dt>{t('recharge.newBalance')}</dt>
+              <dd>{formatEGP(account.balance + amount)}</dd>
             </div>
           </dl>
-          <p className="fine">
-            Your balance only changes after you confirm. This is a simulation and does not reach a
-            real telecom account.
-          </p>
+          <p className="fine">{t('recharge.note')}</p>
           <div className="sheet-actions">
             <button className="btn btn-soft" type="button" onClick={() => setStep('pick')}>
-              Back
+              {t('recharge.back')}
             </button>
             <button className="btn btn-primary" type="button" autoFocus onClick={confirm}>
-              Confirm recharge
+              {t('recharge.confirm')}
             </button>
           </div>
         </>
@@ -86,13 +85,13 @@ export default function RechargeSheet() {
           <span className="done-ic">
             <Icon name="check" size={34} stroke={2.4} />
           </span>
-          <h3>{formatEGP(amount)} added</h3>
-          <p>
-            New balance <b data-testid="new-balance">EGP {formatBalance(newBalance)}</b>
+          <h3>{t('recharge.added', { amount: formatEGP(amount) })}</h3>
+          <p data-testid="new-balance-wrap">
+            {t('recharge.newBalance')} <b data-testid="new-balance">{formatEGP(newBalance)}</b>
           </p>
-          <small>+{amount} loyalty points (demo)</small>
+          <small>{t('recharge.loyaltyPoints', { n: amount })}</small>
           <button className="btn btn-primary btn-lg" type="button" onClick={closeRecharge}>
-            Done
+            {t('recharge.done')}
           </button>
         </div>
       )}
